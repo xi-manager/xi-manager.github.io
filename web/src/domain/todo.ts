@@ -20,12 +20,6 @@ export interface TodoItem {
 
 export const TODO: TodoItem[] = [
   {
-    id: 'leagueBoardNames',
-    group: 'gated',
-    pt: { title: 'Nomes dos quadros da liga (Estatísticas)', why: 'O jogo não diz o que cada quadro mede, por isso aparecem como "Quadro 1/2/3" e os que têm tudo a 0 ficam escondidos. Os marcadores têm o nome da app original: Golos, Assistências e X11.' },
-    en: { title: 'Names of the league tables (Statistics)', why: 'The game does not say what each table measures, so they show as "Table 1/2/3" and tables with every value at 0 are hidden. The scorer boards use the names of the original app: Goals, Assists and X11.' },
-  },
-  {
     id: 'pushAlerts',
     group: 'next',
     pt: { title: 'Avisos com a app fechada (push) para leilões vigiados e jogos', why: 'Os lembretes só aparecem com a app aberta (sino e Início). Push exigiria um serviço no servidor, que ainda não existe.' },
