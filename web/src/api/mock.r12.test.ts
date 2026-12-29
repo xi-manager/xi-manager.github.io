@@ -130,6 +130,16 @@ describe('mock: createLeague', () => {
   });
 });
 
+describe('mock: applyTeam of an official league (leagueType 1, no leagueId)', () => {
+  it('hands over a team at once; a leagueId or password with type 1 is a 400', async () => {
+    const api = fresh();
+    const res = await api.applyTeam({ name: 'Official FC', leagueType: 1 });
+    expect(res.success).toBe(true);
+    await expect(api.applyTeam({ name: 'Official FC', leagueType: 1, leagueId: 5 } as never)).rejects.toMatchObject({ status: 400 });
+    await expect(api.applyTeam({ name: 'Official FC', leagueType: 1, password: 'x' } as never)).rejects.toMatchObject({ status: 400 });
+  });
+});
+
 describe('mock: searchLeague and applyTeam of a friend (leagueType 0)', () => {
   it('finds a league by id or by (part of) the name; exactly one key is required', async () => {
     const api = fresh();

@@ -34,3 +34,4 @@ These notes describe how this client behaves towards the game's HTTP API. They a
 - Staff trials are free for a few days; longer periods cost X-Coins and the days add up.
 - An account holds at most 3 teams.
 - Commentary texts are English templates with placeholders (`[PLAYER]`, `[TEAM]`, `[ASSIST]`, `[SCORER]`, `[PLAYEROUT]`, `[PLAYERIN]`), whatever the account language.
+- **Official league**: `applyTeam {name, leagueType: 1}` with NO `leagueId` returns `{success:true, resultObjects:{teamId}}` and places a free team at once in an official league (a division of a real league with human managers, 1 match a week). It counts toward the 3-team limit and cannot be undone through the API.

@@ -11,14 +11,15 @@ import { en12, pt12 } from './r12';
 import { en13, pt13 } from './r13';
 import { en15, pt15 } from './r15';
 import { en17, pt17 } from './r17';
+import { en18, pt18 } from './r18';
 import { en16, pt16 } from './r16';
 import { setCommentaryLang } from './commentary.pt';
 import { en14, pt14 } from './r14';
 
 export type Lang = 'pt' | 'en';
-export type Key = keyof Dict | keyof typeof pt5 | keyof typeof pt6 | keyof typeof pt8 | keyof typeof pt9 | keyof typeof pt10 | keyof typeof pt11 | keyof typeof pt12 | keyof typeof pt13 | keyof typeof pt14 | keyof typeof pt15 | keyof typeof pt16 | keyof typeof pt17;
+export type Key = keyof Dict | keyof typeof pt5 | keyof typeof pt6 | keyof typeof pt8 | keyof typeof pt9 | keyof typeof pt10 | keyof typeof pt11 | keyof typeof pt12 | keyof typeof pt13 | keyof typeof pt14 | keyof typeof pt15 | keyof typeof pt16 | keyof typeof pt17 | keyof typeof pt18;
 // round 5, 6, 8 and 6d strings live in r5.ts / r6.ts / r8.ts / r9.ts and are merged here (a later table overrides an earlier key)
-const TABLES: Record<Lang, Record<string, string>> = { pt: { ...pt, ...pt5, ...pt6, ...pt8, ...pt9, ...pt10, ...pt11, ...pt12, ...pt13, ...pt14, ...pt15, ...pt16, ...pt17 }, en: { ...en, ...en5, ...en6, ...en8, ...en9, ...en10, ...en11, ...en12, ...en13, ...en14, ...en15, ...en16, ...en17 } };
+const TABLES: Record<Lang, Record<string, string>> = { pt: { ...pt, ...pt5, ...pt6, ...pt8, ...pt9, ...pt10, ...pt11, ...pt12, ...pt13, ...pt14, ...pt15, ...pt16, ...pt17, ...pt18 }, en: { ...en, ...en5, ...en6, ...en8, ...en9, ...en10, ...en11, ...en12, ...en13, ...en14, ...en15, ...en16, ...en17, ...en18 } };
 
 export function translate(lang: Lang, key: Key, vars?: Record<string, string | number>): string {
   let s = TABLES[lang][key] ?? TABLES.pt[key] ?? key;

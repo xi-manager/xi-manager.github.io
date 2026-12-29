@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, type RosterPlayer } from '../api';
 import { fmtDate, fmtDateTime, fmtNumber, type Outcome } from '../domain/format';
@@ -20,6 +20,7 @@ import { TeamChip } from '../components/TeamChip';
 import { TeamStatsView } from './Stats';
 import { BuyReportSheet, ReportSummaryView, ReportTable, type BuyTarget } from '../components/TacticsReports';
 import { TACTICS_REPORT_PRICE, summarizeReports, type GameReports } from '../domain/tacticsReport';
+import { markOpponentSeen } from '../domain/opponentSeen';
 
 const SHORT: Record<number, Key> = { 1: 'shortGK', 2: 'shortD', 3: 'shortMF', 4: 'shortF' };
 const LONG: Record<number, Key> = { 1: 'slotGK', 2: 'slotD', 3: 'slotMF', 4: 'slotF' };
@@ -40,6 +41,9 @@ export function Opponent() {
   const next = opponentOfNext(base.data?.tactics);
   const oppId = param ? Number(param) : (next?.id ?? 0);
   const isNext = next !== null && next.id === oppId;
+  useEffect(() => {
+    if (oppId > 0 && oppId !== myId) markOpponentSeen(oppId); // feeds the "Ready for the match?" card on Home
+  }, [oppId, myId]);
 
   const data = useAsync(async () => {
     if (!oppId || oppId === myId) return null;

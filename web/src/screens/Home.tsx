@@ -10,6 +10,7 @@ import { useMatchWatch } from '../state/watch';
 import { Crest, EmptyState, ErrorState, Icon, Notice, Skeleton } from '../components/ui';
 import { HomeSeason } from '../components/HomeSeason';
 import { HomeToday } from '../components/HomeToday';
+import { ReadyCard } from '../components/ReadyCard';
 import { PlayerCard } from '../components/PlayerCard';
 import { PlayerSheet } from '../components/PlayerSheet';
 import { teamRgb } from '../domain/face';
@@ -215,10 +216,13 @@ export function Home() {
               </p>
             )}
             {inProgress && <Notice tone="warn">{t('matchInProgress')}</Notice>}
-            {data.data?.tactics?.defaultTactics && (
-              <Notice>
-                <span>{t('tacticsDefaultHome')}</span> <Link to="/squad/tactics">{t('openTactics')}</Link>
-              </Notice>
+            {!inProgress && (
+              <ReadyCard
+                gameId={next.gameId}
+                opponentId={next.homeTeam.id === myId ? next.awayTeam.id : next.homeTeam.id}
+                players={data.data?.squad.playerList ?? []}
+                tacticsDefault={data.data?.tactics ? !!data.data.tactics.defaultTactics : null}
+              />
             )}
           </>
         )}

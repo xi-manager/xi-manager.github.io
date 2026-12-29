@@ -43,5 +43,12 @@ describe('Home next match', () => {
     expect(links[0].querySelector('svg.crest')).toBeTruthy(); // the crest is inside the link
     expect(within(card).queryByRole('link', { name: 'See opponent' })).toBeNull();
     expect(within(card).queryByRole('button', { name: /See opponent/ })).toBeNull();
+    // "Ready for the match?": four lines, each a link to the screen where it is fixed
+    const ready = within(card).getByTestId('ready-card');
+    expect(within(ready).getByRole('heading', { name: 'Ready for the match?' })).toBeTruthy();
+    const hrefs = within(ready).getAllByRole('link').map((a) => a.getAttribute('href'));
+    expect(hrefs.slice(0, 3)).toEqual(['/squad', '/squad/tactics', '/squad/subs']);
+    expect(hrefs[3]).toMatch(/^\/opponent\/\d+$/);
+    expect(within(ready).getByText('You have not looked at the opponent yet')).toBeTruthy();
   }, 30_000);
 });

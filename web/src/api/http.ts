@@ -174,7 +174,7 @@ export const httpApi: XiManagerApi = {
   leagues: () => request<LeaguesModel>('GET', x('listLeagues?version=3')), // works without a team
   checkLeagueName: (name) => request<StatusInfo>('POST', x('checkLeagueName'), name), // BARE JSON string
   createLeague: (body: CreateLeagueBody) => request<StatusInfo>('POST', x('createLeague'), body), // {leagueName, name, password?}
-  applyTeam: (body: ApplyTeamBody) => request<StatusInfo>('POST', x('applyTeam'), body), // {name, leagueId, leagueType: 2 | 0, password?}
+  applyTeam: (body: ApplyTeamBody) => request<StatusInfo>('POST', x('applyTeam'), body), // {name, leagueId, leagueType: 2 | 0, password?} or {name, leagueType: 1} (official league, no leagueId)
   searchLeague: (body: SearchLeagueBody) => request<LeagueSearchModel>('POST', x('searchLeague'), body), // read only; exactly one key: {id} or {name}
   betRound: () => request<BetRoundModel>('GET', x('betRound')),
   lastBetRound: () => request<BetRoundModel>('GET', x('lastBetRound')),

@@ -6,7 +6,7 @@
 // Round 7: season dashboard, squad analyser, best-XI suggestion, watchlist, trends from the server's snapshots, CSV export and
 // the share card are DONE and no longer listed (round 7b: best XI also suggests captain and set pieces); what is still missing about them is below.
 // Round 7g (BRIEF 15, UX review part A): Jogos = my team's games, 4-tab strips, Home slimmed down and the review's quick wins are DONE.
-// Still open from the review (part B): the "Pronto para o jogo?" checklist on Home, the compact player sheet, the Market tabs, the chart redraw.
+// Still open from the review (part B): the compact player sheet, the Market tabs, the chart redraw.
 // Round 6e: shield and kit editor, press writing, player renaming, tactics reports and evaluation are DONE (paid ones opt-in).
 // Round 6d: collecting the sponsor money, marking alerts as read, the training camp, the team editor basics (name request,
 // arena, fan club) and the substitution conditions are DONE and no longer listed.
@@ -19,12 +19,6 @@ export interface TodoItem {
 }
 
 export const TODO: TodoItem[] = [
-  {
-    id: 'readyChecklist',
-    group: 'next',
-    pt: { title: 'Lista "Pronto para o jogo?" no Início', why: 'Onze válido, táticas, substituições e adversário numa só vista, cada linha a levar ao sítio onde se corrige. Está desenhada (revisão de UX), ainda não foi construída.' },
-    en: { title: '"Ready for the match?" checklist on Home', why: 'Valid XI, tactics, substitutions and opponent in one glance, each line leading to where it is fixed. It is designed (UX review) but not built yet.' },
-  },
   {
     id: 'leagueBoardNames',
     group: 'gated',
@@ -40,20 +34,14 @@ export const TODO: TodoItem[] = [
   {
     id: 'historyBefore',
     group: 'gated',
-    pt: { title: 'Tendências antes de o servidor ter visto a equipa', why: 'O jogo só mostra o "agora": o histórico começa no primeiro instantâneo (um de 6 em 6 horas, com o servidor ligado) e não se pode reconstruir para trás.' },
-    en: { title: 'Trends from before the server first saw the team', why: 'The game only shows "now": the history starts at the first snapshot (one every 6 hours while the server is on) and cannot be rebuilt backwards.' },
-  },
-  {
-    id: 'officialLeague',
-    group: 'gated',
-    pt: { title: 'Pedir equipa numa liga oficial (1 jogo por semana)', why: 'O fluxo "Request a team" da liga oficial não foi verificado: não se sabe o que o jogo pede nem se gasta algo. Por isso o XI Manager não o oferece.' },
-    en: { title: 'Request a team in an official league (1 match per week)', why: 'The official league "Request a team" flow is not verified: we do not know what the game asks for or whether it costs anything, so XI Manager does not offer it.' },
+    pt: { title: 'Nível e forma do plantel antes da primeira visita', why: 'O jogo só mostra o "agora". Os fundos reconstroem-se a partir dos movimentos que o jogo lista, mas o nível e a forma só começam a ser registados na primeira vez que abres a app (uma fotografia de 6 em 6 horas, quando a abres) e não se podem reconstruir para trás.' },
+    en: { title: 'Squad skill and form from before the first visit', why: 'The game only shows "now". Funds are rebuilt from the movements the game lists, but skill and form only start being recorded the first time you open the app (one snapshot every 6 hours, when you open it) and cannot be rebuilt backwards.' },
   },
   {
     id: 'directOffers',
     group: 'gated',
-    pt: { title: 'Ofertas diretas: fazer e responder; aceitar licitações pelos teus jogadores', why: 'O jogo responde "DirectTransferNotActive": as ofertas diretas não estão ativas agora. As ofertas só se leem.' },
-    en: { title: 'Direct offers: make and answer them, accept bids on your players', why: 'The game answers "DirectTransferNotActive": direct offers are not active right now. Offers are read only.' },
+    pt: { title: 'Ofertas diretas: fazer e responder; aceitar licitações pelos teus jogadores', why: 'Na liga onde testámos (Zupra League 71) o jogo responde "DirectTransferNotActive": as ofertas diretas estão desativadas; numa conta sem Economista a resposta é outra (exige o Economista). Só podemos oferecê-las quando o jogo as ativar numa liga; entretanto só se leem. Aceitar uma licitação só funciona quando o jogo a marca como aceitável.' },
+    en: { title: 'Direct offers: make and answer them; accept bids on your players', why: 'In the league where we tested (Zupra League 71) the game answers "DirectTransferNotActive": direct offers are switched off; an account without the Economist gets a different answer (it requires the Economist). We can only offer them once the game turns them on in a league; until then they are read only. Accepting a bid only works when the game marks it acceptable.' },
   },
   {
     id: 'faceAccessory',

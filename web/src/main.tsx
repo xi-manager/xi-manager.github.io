@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { installDirect } from './direct/install';
+import { startLayoutDebug } from './components/layoutDebug';
 import './theme/tokens.css';
 import './theme/base.css';
 import './theme/app.css';
@@ -27,6 +28,8 @@ if (import.meta.env.VITE_DIRECT === '1' && window.top !== window.self) {
   document.body.replaceChildren();
   throw new Error('This app does not run inside a frame.');
 }
+
+startLayoutDebug(); // only with ?layoutdebug=1
 
 // No-server mode (the public build): the app answers its own /api/* calls in the browser and talks to the game directly.
 if (import.meta.env.VITE_DIRECT === '1') installDirect();

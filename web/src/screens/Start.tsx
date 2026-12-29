@@ -1,6 +1,6 @@
 // "Começar a jogar" (/start): get a team without opening the original game (round 7c, docs/ux/BRIEF12.md).
 // Phone-first, one decision per step: choose a path -> (league | search) -> team name -> confirmation sheet -> "Equipa criada".
-// Three paths: play now (public international league, applyTeam type 2), a private league of my own (createLeague), a friend's league (searchLeague + applyTeam type 0).
+// Four paths (the official league was verified live on 2026-12-29: applyTeam {name, leagueType: 1}, no leagueId): play now (public international league, applyTeam type 2), a private league of my own (createLeague), a friend's league (searchLeague + applyTeam type 0).
 // Nothing that creates something is sent before the confirm button: these calls make a REAL team on the game account (verified, free, cannot be undone here).
 import { useEffect, useId, useRef, useState, type MutableRefObject } from 'react';
 import { Link } from 'react-router-dom';
@@ -20,6 +20,7 @@ import {
   checkPassword,
   createBody,
   friendLeagues,
+  officialBody,
   playLeagues,
   readCreated,
   readNameCheck,
@@ -33,8 +34,8 @@ import { useI18n, type Key } from '../i18n';
 import { useAsync } from '../state/hooks';
 import { useSession } from '../state/session';
 
-type Step = 'choose' | 'leagues' | 'friendSearch' | 'playForm' | 'privForm';
-type Kind = 'play' | 'friend' | 'private';
+type Step = 'choose' | 'leagues' | 'friendSearch' | 'playForm' | 'privForm' | 'officialForm';
+type Kind = 'play' | 'friend' | 'private' | 'official';
 
 interface Done {
   team: string;
@@ -283,6 +284,7 @@ export function Start() {
   const ln = checkName(leagueName);
   const pw = checkPassword(password);
   const priv = step === 'privForm';
+  const official = step === 'officialForm';
   const friend = joinType === FRIENDS;
   const joinOk = tn.ok && league !== null && (!league.locked || password.length > 0) && pw.ok;
   const privOk = tn.ok && ln.ok && pw.ok;
@@ -342,20 +344,20 @@ export function Start() {
 
   async function submit() {
     if (inflight.current) return;
-    if (priv ? !privOk : !joinOk) return;
+    if (priv ? !privOk : official ? !tn.ok : !joinOk) return;
     inflight.current = true;
     setBusy(true);
     setErr(null);
     try {
-      const res = priv ? await api.createLeague(createBody(ln.value, tn.value, pw.value)) : await api.applyTeam(applyBody(tn.value, (league as PlayLeague).id, league?.locked ? pw.value : undefined, joinType));
+      const res = priv ? await api.createLeague(createBody(ln.value, tn.value, pw.value)) : official ? await api.applyTeam(officialBody(tn.value)) : await api.applyTeam(applyBody(tn.value, (league as PlayLeague).id, league?.locked ? pw.value : undefined, joinType));
       const out = readCreated(res);
       if (out.kind === 'fail') {
         setErr([out.message ? t('y_stGameSaid', { text: out.message }) : '', t('y_stFailNothing')].filter(Boolean).join(' '));
         return;
       }
       // created for real: show the final screen first, then make the team the active one and refresh the session
-      const kind: Kind = priv ? 'private' : friend ? 'friend' : 'play';
-      setDone({ team: tn.value, leagueName: priv ? ln.value : (league as PlayLeague).name, leagueId: priv ? out.created.leagueId : (league as PlayLeague).id, kind, active: null });
+      const kind: Kind = priv ? 'private' : official ? 'official' : friend ? 'friend' : 'play';
+      setDone({ team: tn.value, leagueName: priv ? ln.value : official ? '' : (league as PlayLeague).name, leagueId: priv ? out.created.leagueId : official ? out.created.leagueId : (league as PlayLeague).id, kind, active: null });
       setConfirm(false);
       let active = true;
       try {
@@ -391,7 +393,7 @@ export function Start() {
           {t('y_stDoneTitle')}
         </h2>
         <p role="status">{done.active === false ? t('y_stDoneNotActive', { team: done.team }) : t('y_stDoneBody', { team: done.team })}</p>
-        <p className="muted">{t('y_stDoneLeague', { name: done.leagueName })}</p>
+        {done.kind === 'official' ? <Notice>{t('y_stOfficialDone')}</Notice> : <p className="muted">{t('y_stDoneLeague', { name: done.leagueName })}</p>}
         {done.kind === 'private' && (
           <div className="stack" data-testid="private-share">
             <h3>{t('y_stDonePrivTitle')}</h3>
@@ -434,7 +436,7 @@ export function Start() {
     );
   }
 
-  const confirmText = priv ? t('y_stConfirmPriv', { league: ln.value, team: tn.value }) : t(friend ? 'y_stConfirmFriend' : 'y_stConfirmPlay', { league: league?.name ?? '', team: tn.value });
+  const confirmText = priv ? t('y_stConfirmPriv', { league: ln.value, team: tn.value }) : official ? t('y_stConfirmOfficial', { team: tn.value }) : t(friend ? 'y_stConfirmFriend' : 'y_stConfirmPlay', { league: league?.name ?? '', team: tn.value });
   const sheet = (
     <Sheet
       open={confirm}
@@ -515,6 +517,32 @@ export function Start() {
     );
   }
 
+  if (step === 'officialForm') {
+    return (
+      <>
+        <section className="card" aria-labelledby="st-off-h">
+          <h2 id="st-off-h" ref={attach(headRef)} tabIndex={-1}>
+            {t('y_stOfficialTitle')}
+          </h2>
+          <Notice>{t('y_stOfficialNote')}</Notice>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (tn.ok) openConfirm();
+            }}
+          >
+            <NameField label={t('y_stTeamName')} value={teamName} onChange={setTeamName} check={tn} help={t('y_stNameHelp')} autoFocus />
+            <button type="submit" className="btn primary block" disabled={!tn.ok}>
+              {t('y_stContinue')}
+            </button>
+          </form>
+        </section>
+        {back('choose')}
+        {sheet}
+      </>
+    );
+  }
+
   if (step === 'privForm') {
     return (
       <>
@@ -582,6 +610,7 @@ export function Start() {
         {choice('leagues', 'ball', t('y_stPlayNow'), t('y_stPlayNowDesc'))}
         {choice('privForm', 'user', t('y_stPrivate'), t('y_stPrivateDesc'))}
         {choice('friendSearch', 'squad', t('y_stFriend'), t('y_stFriendDesc'))}
+        {choice('officialForm', 'cup', t('y_stOfficial'), t('y_stOfficialDesc'))}
       </ul>
     </section>
   );

@@ -92,10 +92,10 @@ describe('Estatísticas > A minha equipa (Analyst)', () => {
   });
 });
 
-describe('Estatísticas > Liga (leagueStats type 1, 2, 3)', () => {
+describe('Estatísticas > Liga (leagueStats type 1 to 5)', () => {
   it('league tables named honestly ("Table N"), a table whose values are all 0 is not offered, and an empty scorers state', async () => {
     wrap(<LeagueStatsView />);
-    const t1 = await screen.findByRole('table', { name: 'Table 1' });
+    const t1 = await screen.findByRole('table', { name: 'Strongest team' });
     const rows = within(t1).getAllByRole('row');
     expect(rows).toHaveLength(11);
     expect(rows[1].textContent).toContain('Old Quarter Gold');
@@ -103,14 +103,14 @@ describe('Estatísticas > Liga (leagueStats type 1, 2, 3)', () => {
     // my team is highlighted
     const mine = within(t1).getByText('Rovers United').closest('tr') as HTMLElement;
     expect(mine.getAttribute('aria-current')).toBe('true');
-    expect(screen.getByText('The game does not say what each table measures.')).toBeTruthy();
+    expect(screen.getByText(/The game's own tables, in this order/)).toBeTruthy();
 
     // table 2 is all zeros in the fixture: it is hidden (no radio, no "all zero" notice); tables 1 and 3 remain
-    expect(screen.queryByRole('radio', { name: 'Table 2' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'Richest team' })).toBeNull();
     expect(screen.queryByText('Every value in this table is 0 (no data yet).')).toBeNull();
-    expect(screen.getByRole('radio', { name: 'Table 1' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('radio', { name: 'Table 3' }));
-    const t3 = await screen.findByRole('table', { name: 'Table 3' });
+    expect(screen.getByRole('radio', { name: 'Strongest team' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: 'Highest form' }));
+    const t3 = await screen.findByRole('table', { name: 'Highest form' });
     expect(within(t3).getAllByRole('row')[1].textContent).toContain('14');
 
     // scorers: {entries:[], winAmount:0} = empty state with a next step, not an error

@@ -620,12 +620,10 @@ export interface LeaguesModel {
   defaultLeagueType?: number;
 }
 /** Body of applyTeam: nothing else is ever sent (the BFF refuses unknown fields). leagueType 2 = public international league, 0 = a friend's league found with searchLeague. */
-export interface ApplyTeamBody {
-  name: string;
-  leagueId: number;
-  leagueType: 0 | 2;
-  password?: string;
-}
+export type ApplyTeamBody =
+  | { name: string; leagueId: number; leagueType: 0 | 2; password?: string }
+  /** official league (verified 2026-12-29): NO leagueId, the game picks the league and hands over a team at once */
+  | { name: string; leagueType: 1; leagueId?: undefined; password?: undefined };
 export interface CreateLeagueBody {
   leagueName: string;
   name: string;

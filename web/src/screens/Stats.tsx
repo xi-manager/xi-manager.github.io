@@ -166,6 +166,10 @@ type Board = 1 | 2 | 3;
 const SCORER_BOARD_LABEL: Record<Board, Key> = { 1: 'r16_boardGoals', 2: 'r16_boardAssists', 3: 'r16_boardX11' };
 const LEAGUE_BOARDS: Board[] = [1, 2, 3];
 
+/** The league tables: names and order of the original app, checked against its code and the live data (1 strongest team = skill, 2 richest team, 3 highest form, 4 best coach (human managers only), 5 squad value). */
+const STAT_BOARDS = [1, 2, 3, 4, 5];
+const STAT_LABEL: Record<number, Key> = { 1: 'lb_1', 2: 'lb_2', 3: 'lb_3', 4: 'lb_4', 5: 'lb_5' };
+
 /**
  * Scorers table (leaguePlayerStats?type=1..3): 1 = Goals, 2 = Assists, 3 = X11 (names from the original app).
  * Empty at the start of a season: calm empty state. Columns follow the game's scoring model
@@ -243,16 +247,16 @@ export function LeagueStatsView() {
   const { t, lang } = useI18n();
   const { session } = useSession();
   const myId = session.activeTeamId ?? 0;
-  const [picked, setPicked] = useState<Board>(1);
-  const q = useAsync(async () => Promise.all(LEAGUE_BOARDS.map((n) => api.leagueStats(n))), [myId]);
-  const parsed = q.data ? q.data.map((raw) => parseLeagueStats(raw)) : [];
-  const boards = LEAGUE_BOARDS.filter((n) => {
+  const [picked, setPicked] = useState<number>(1);
+  const q = useAsync(async () => Promise.all(STAT_BOARDS.map((n) => api.leagueStats(n).catch(() => null))), [myId]);
+  const parsed = q.data ? q.data.map((raw) => (raw === null ? null : parseLeagueStats(raw))) : [];
+  const boards = STAT_BOARDS.filter((n) => {
     const d = parsed[n - 1];
     return !!d && d.rows.length > 0 && !d.allZero;
   });
-  const board: Board = boards.includes(picked) ? picked : (boards[0] ?? picked);
+  const board: number = boards.includes(picked) ? picked : (boards[0] ?? picked);
   const data = parsed[board - 1] ?? null;
-  const locked = q.data?.find((raw) => isLocked(raw));
+  const locked = q.data?.find((raw) => raw !== null && isLocked(raw));
 
   let body: ReactNode;
   if (q.loading && !q.data) body = <Skeleton rows={3} />;
@@ -265,7 +269,7 @@ export function LeagueStatsView() {
       body = (
         <>
           <div className="table-wrap">
-            <table className="league" aria-label={t('leagueBoard', { n: board })}>
+            <table className="league" aria-label={t(STAT_LABEL[board] ?? 'leagueBoard', { n: board })}>
               <thead>
                 <tr>
                   <th scope="col">{t('colPos')}</th>
@@ -292,7 +296,7 @@ export function LeagueStatsView() {
           </div>
           {data.rows.length > 1 && (
             <BarChart
-              title={t('leagueBoard', { n: board })}
+              title={t(STAT_LABEL[board] ?? 'leagueBoard', { n: board })}
               desc={t('leagueBoardDesc', { n: data.rows.length })}
               series={[t('colValue')]}
               items={data.rows.map((r) => ({ label: r.team.name, values: [r.value] }))}
@@ -306,8 +310,8 @@ export function LeagueStatsView() {
     <>
       <section className="card" aria-labelledby="lg-h">
         <h2 id="lg-h">{t('statsLeagueTitle')}</h2>
-        {boards.length > 1 && <Segmented<Board> legend={t('leagueBoards')} value={board} onChange={setPicked} options={boards.map((n) => ({ value: n, label: t('leagueBoard', { n }) }))} />}
-        <p className="muted">{t('leagueBoardNote')}</p>
+        {boards.length > 1 && <Segmented<number> legend={t('leagueBoards')} value={board} onChange={setPicked} options={boards.map((n) => ({ value: n, label: t(STAT_LABEL[n]) }))} />}
+        <p className="muted">{t('lb_note')}</p>
         {body}
       </section>
       <ScorersView />

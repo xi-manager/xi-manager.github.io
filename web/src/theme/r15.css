@@ -115,3 +115,61 @@ html.immersive-on {
     --safe-top: 0px;
   }
 }
+
+/* ---------- "Ready for the match?" card ---------- */
+.ready {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+.ready h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+.readylist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-1);
+}
+.readyrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: inherit;
+  text-decoration: none;
+}
+.readyrow[data-ok='false'] {
+  border-color: var(--warn);
+}
+.readyrow:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.readymark {
+  flex: none;
+  inline-size: 1.6em;
+  text-align: center;
+  font-weight: 900;
+}
+.readyrow[data-ok='true'] .readymark {
+  color: var(--accent);
+}
+.readyrow[data-ok='false'] .readymark {
+  color: var(--warn);
+}
+.readytext {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.readygo {
+  flex: none;
+  font-size: var(--fs-sm);
+}

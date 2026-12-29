@@ -187,6 +187,20 @@ describe('hardening from the security review', () => {
   });
 });
 
+describe('official league request (verified live 2026-12-29)', () => {
+  it('applyTeam with leagueType 1 takes NO leagueId; the other types still need one', async () => {
+    const core = await login();
+    game.routes['POST applyTeam'] = () => ({ json: { success: true, resultObjects: { teamId: '18139' } } });
+    game.calls.length = 0;
+    expect((await post(core, '/api/x/applyTeam', { name: 'Official FC', leagueType: 1 })).status).toBe(200);
+    expect(game.calls[0].body).toBe('{"name":"Official FC","leagueType":1}');
+    expect((await post(core, '/api/x/applyTeam', { name: 'Official FC', leagueType: 1, leagueId: 5 })).status).toBe(400);
+    expect((await post(core, '/api/x/applyTeam', { name: 'Official FC', leagueType: 1, password: 'x' })).status).toBe(400);
+    expect((await post(core, '/api/x/applyTeam', { name: 'Public FC', leagueType: 2 })).status).toBe(400);
+    expect((await post(core, '/api/x/applyTeam', { name: 'Public FC', leagueType: 2, leagueId: 7 })).status).toBe(200);
+  });
+});
+
 describe('politeness towards the game', () => {
   it('never more than 4 calls at once, and the queue drains', async () => {
     const core = await login();

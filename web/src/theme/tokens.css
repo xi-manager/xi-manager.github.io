@@ -78,7 +78,7 @@
   --dur-draw: 700ms;
 
   /* safe areas */
-  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-top: 0px; /* browser tab: the browser's own toolbar already sits above the page (inset only in an installed app / full screen, see below) */
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
@@ -90,6 +90,14 @@
   /* density (Confortável is the default; html[data-density='compact'] overrides) */
   --row-pad-y: var(--s-2);
   --row-min: 64px;
+}
+
+/* top inset only where the page really runs under the system bars. Lives HERE (not in r15.css): main.tsx imports App (and so r6..r16) BEFORE this file,
+   so any later `:root { --safe-top }` in a route stylesheet is overridden by the one above. */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay) {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
 }
 
 /* light palette: OS preference (unless the owner forced dark) ... */

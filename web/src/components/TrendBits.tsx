@@ -3,8 +3,35 @@ import { api } from '../api';
 import { parseHistoryPoints, playerSeries, delta, type Delta } from '../domain/trends';
 import { useI18n } from '../i18n';
 import { useAsync } from '../state/hooks';
-import { Sparkline } from './charts';
+import { dailyBalance, normaliseEvents } from '../domain/finance';
+import { fmtNumber } from '../domain/format';
+import { LineChart, Sparkline } from './charts';
 import { EmptyState, Skeleton } from './ui';
+
+/**
+ * Before the app has two snapshots of its own, the funds line can already be drawn from the movements the game lists (income and
+ * outcome with dates), walking back from today's balance. Only funds can be rebuilt this way; skill and form start with the first snapshot.
+ */
+export function FundsFromGame() {
+  const { t, lang } = useI18n();
+  const q = useAsync(() => api.economy(), []);
+  if (q.loading && !q.data) return <Skeleton rows={2} />;
+  if (!q.data) return null;
+  const series = dailyBalance(q.data.balance ?? 0, normaliseEvents(q.data.events));
+  if (series.length < 2) return null;
+  return (
+    <section className="card" aria-labelledby="tr-fg">
+      <h2 id="tr-fg">{t('y_trFundsGame')}</h2>
+      <p className="muted">{t('y_trFundsGameNote')}</p>
+      <LineChart
+        title={t('y_trFundsGame')}
+        desc={t('y_trFundsDesc', { n: series.length, from: fmtNumber(series[0].balance, lang), to: fmtNumber(series[series.length - 1].balance, lang) })}
+        labels={series.map((p) => p.day.slice(5))}
+        series={[{ name: t('funds'), values: series.map((p) => p.balance) }]}
+      />
+    </section>
+  );
+}
 
 /** The explanation of an empty history + the "take a snapshot now" button. */
 export function TrendsEmpty({ points, onSnapshot, busy }: { points: number; onSnapshot: () => void; busy: boolean }) {

@@ -130,6 +130,10 @@ export const canAddTeam = (count: number): boolean => count < MAX_TEAMS;
 export function applyBody(name: string, leagueId: number, password?: string, leagueType: JoinType = INTERNATIONAL): ApplyTeamBody {
   return { name, leagueId, leagueType, ...(password ? { password } : {}) };
 }
+/** Official league (verified live 2026-12-29): only the team name and leagueType 1; the game chooses the league and hands over a real team at once. */
+export function officialBody(name: string): ApplyTeamBody {
+  return { name, leagueType: 1 };
+}
 export function createBody(leagueName: string, name: string, password?: string): CreateLeagueBody {
   return { leagueName, name, ...(password ? { password } : {}) };
 }

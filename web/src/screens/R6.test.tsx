@@ -510,6 +510,6 @@ describe('Mais e "O que falta"', () => {
     expect(screen.queryByTestId('todo-nextRound')).toBeNull();
     expect(screen.getByTestId('todo-pushAlerts').textContent).toContain('Alerts with the app closed (push)');
     expect(screen.queryByTestId('todo-bestXiExtras')).toBeNull(); // round 7b: the best XI suggests the roles too
-    expect(screen.getByTestId('todo-historyBefore').textContent).toContain('Trends from before the server first saw the team');
+    expect(screen.getByTestId('todo-historyBefore').textContent).toContain('Squad skill and form from before the first visit');
   });
 });

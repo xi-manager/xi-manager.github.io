@@ -975,11 +975,17 @@ export function createMockApi(opts: MockOptions = {}): XiManagerApi & { _state: 
       await wait();
       requireAuth();
       const okName = typeof body?.name === 'string' && body.name.trim().length >= 3 && body.name.length <= 40;
-      if (!okName || !Number.isInteger(body.leagueId) || ![0, 2].includes(body.leagueType) || Object.keys(body).some((k) => !['name', 'leagueId', 'leagueType', 'password'].includes(k))) throw new ApiError(400, 'bad body for applyTeam');
+      const official = body?.leagueType === 1;
+      if (!okName || ![0, 1, 2].includes(body.leagueType) || (official ? body.leagueId !== undefined || body.password !== undefined : !Number.isInteger(body.leagueId)) || Object.keys(body).some((k) => !['name', 'leagueId', 'leagueType', 'password'].includes(k))) throw new ApiError(400, 'bad body for applyTeam');
       if (++writeCounts.applyTeam > 10) throw new ApiError(429, 'daily limit reached for applyTeam (this client posts at most 10 per day)');
       if (allTeams().length >= MAX_TEAMS) return { success: false, errorMessage: 'You already have the maximum number of teams (3).' };
+      if (official) {
+        const oid = 2_000_000 + extraTeams.length + 1;
+        extraTeams.push({ id: oid, name: body.name.trim(), leagueId: 1079, leagueName: 'Final League' });
+        return { success: true, resultObjects: { teamId: String(oid) } };
+      }
       const pool = body.leagueType === 0 ? MOCK_FRIEND_LEAGUES : mockLeagues().leagueGroups.flatMap((g) => g.leagues ?? []); // type 2 = public list, type 0 = a friend's league
-      const league = pool.find((l) => l.leagueId === body.leagueId);
+      const league = pool.find((l) => l.leagueId === (body as { leagueId?: number }).leagueId);
       if (!league) return { success: false, errorMessage: 'League not found.' };
       if ((league.xcoins ?? 0) > 0) return { success: false, errorMessage: 'This league costs X-Coins.' };
       if (league.isPasswordProtected && body.password !== MOCK_LEAGUE_PASSWORD) return { success: false, errorMessage: 'Wrong league password.' };

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { LineChart, Sparkline } from '../components/charts';
 import { CsvButton, useCsvLabels } from '../components/CsvButton';
-import { DeltaChip, TrendsEmpty } from '../components/TrendBits';
+import { DeltaChip, FundsFromGame, TrendsEmpty } from '../components/TrendBits';
 import { ErrorState, Notice, Skeleton, errorMessage, useToast } from '../components/ui';
 import { historyCsv } from '../domain/csv';
 import { fmtNumber } from '../domain/format';
@@ -38,7 +38,13 @@ export function Trends() {
 
   if (q.loading && !q.data && forced === null) return <Skeleton rows={3} />;
   if (q.error && forced === null) return <ErrorState error={q.error} onRetry={q.reload} />;
-  if (!hasTrend(points)) return <TrendsEmpty points={points.length} onSnapshot={() => void snapshot()} busy={busy} />;
+  if (!hasTrend(points))
+    return (
+      <>
+        <TrendsEmpty points={points.length} onSnapshot={() => void snapshot()} busy={busy} />
+        <FundsFromGame />
+      </>
+    );
 
   const shown = thin(points, 24);
   const labels = shown.map(labelOf);

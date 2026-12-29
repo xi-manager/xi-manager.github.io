@@ -668,7 +668,7 @@ const server = http.createServer(async (req, res) => {
             else if (name === 'checkLeagueName') ok = typeof b === 'string' && b.trim().length >= 3 && b.length <= 40;
             else if (name === 'searchLeague') ok = isObj(b) && Object.keys(b).length === 1 && ((Number.isInteger(b.id) && b.id > 0) || (typeof b.name === 'string' && b.name.trim().length >= 2 && b.name.length <= 40));
             else if (name === 'createLeague') ok = isObj(b) && okName(b.leagueName) && okName(b.name) && (b.password === undefined || b.password === null || (typeof b.password === 'string' && b.password.length <= 40)) && Object.keys(b).every((k) => ['leagueName', 'name', 'password'].includes(k));
-            else if (name === 'applyTeam') ok = isObj(b) && okName(b.name) && Number.isInteger(b.leagueId) && b.leagueId > 0 && [0, 1, 2].includes(b.leagueType) && (b.password === undefined || b.password === null || (typeof b.password === 'string' && b.password.length <= 40)) && Object.keys(b).every((k) => ['name', 'leagueId', 'leagueType', 'password'].includes(k));
+            else if (name === 'applyTeam') ok = isObj(b) && okName(b.name) && [0, 1, 2].includes(b.leagueType) && (b.leagueType === 1 ? b.leagueId === undefined && b.password === undefined : Number.isInteger(b.leagueId) && b.leagueId > 0) && (b.password === undefined || b.password === null || (typeof b.password === 'string' && b.password.length <= 40)) && Object.keys(b).every((k) => ['name', 'leagueId', 'leagueType', 'password'].includes(k));
             else ok = Number.isInteger(b) && b > 0;
           } catch { ok = false; }
           if (!ok) return send(res, 400, { error: `bad body for ${name}` });

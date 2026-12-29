@@ -378,6 +378,25 @@ describe('private league', () => {
   });
 });
 
+describe('official league (applyTeam type 1, no leagueId)', () => {
+  it('asks only for the team name; nothing is sent before the confirm button; then ONE call {name, leagueType: 1}', async () => {
+    const user = userEvent.setup();
+    wrap();
+    expect(screen.getByRole('button', { name: /Official league/ })).toBeTruthy();
+    await click(user, /Official league/);
+    await user.type(screen.getByLabelText('Team name'), '  Official FC ');
+    await click(user, 'Continue');
+    expect(h.applyTeam).not.toHaveBeenCalled();
+    const s = sheet() as HTMLElement;
+    expect(within(s).getByText(/in an official league \(the game picks which\)/)).toBeTruthy();
+    await user.click(within(s).getByRole('button', { name: 'Create team' }));
+    await waitFor(() => expect(h.applyTeam).toHaveBeenCalledTimes(1));
+    expect(h.applyTeam).toHaveBeenCalledWith({ name: 'Official FC', leagueType: 1 });
+    expect(h.switchTeam).toHaveBeenCalledWith(1000001);
+    await screen.findByText(/The game chose the league/);
+  });
+});
+
 describe("join a friend's league (searchLeague + applyTeam type 0)", () => {
   async function search(user: User, text: string) {
     await click(user, /Join a friend/);
