@@ -25,9 +25,12 @@
 
 1. 🌐 Open **https://xi-manager.github.io/**
 2. 🔑 Sign in with your Xpert Eleven username and password
-3. 📲 *(optional)* Install it like an app:
-   - **Android / Chrome, Edge on desktop:** menu → *Install app*
-   - **iPhone / iPad (Safari):** *Share* → *Add to Home Screen*
+3. 📲 *(optional)* Put it on your home screen so it opens like an app:
+   - **Android (Chrome):** open the **⋮** menu → **Add to Home screen** (some versions say **Install app**), then confirm
+   - **iPhone / iPad (Safari):** **Share** button → **Add to Home Screen**
+   - **Computer (Chrome / Edge):** click the install icon at the right end of the address bar, or the browser menu → **Install XI Manager** (if you see neither, you can simply keep using it in a tab)
+
+   The menu wording changes between browser versions. Installing is optional: everything works in a normal tab too.
 
 **New to Xpert Eleven?** Create your account in the game first, then sign in here. Once you are in, the app can give you a team: **Get a team** (menu *More*) lets you join a public league, an official league, a friend's league, or create a private one.
 
