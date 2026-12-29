@@ -255,6 +255,189 @@ describe("BarChart", () => {
     ).toBe("D6.3");
   });
 
+  describe("vertical, many buckets (market history: 40-100+ months on a 300-unit-wide phone chart)", () => {
+    const months = (n: number, f: (i: number) => [number, number]) =>
+      Array.from({ length: n }, (_, i) => ({
+        label: `${String(20 + Math.floor(i / 12)).padStart(2, "0")}-${String((i % 12) + 1).padStart(2, "0")}`,
+        values: f(i),
+      }));
+    const texts = (c: HTMLElement, axis: "x" | "value") =>
+      Array.from(c.querySelectorAll(`svg text[data-axis="${axis}"]`)).map(
+        (e) => ({
+          x: Number(e.getAttribute("x")),
+          y: Number(e.getAttribute("y")),
+          s: e.textContent ?? "",
+        }),
+      );
+
+    it.each([1, 3, 5, 12, 60, 120])(
+      "%i buckets: month labels never touch, the last month is named, every label stays inside the drawing",
+      (n) => {
+        const items = months(n, (i) => [1 + (i % 14), (i * 7) % 5]);
+        const { container } = wrap(
+          <BarChart
+            title="Moves"
+            desc="d"
+            orientation="vertical"
+            series={["In", "Out"]}
+            items={items}
+          />,
+        );
+        const x = texts(container, "x");
+        expect(x.length).toBeGreaterThanOrEqual(1);
+        expect(x[x.length - 1].s).toBe(items[n - 1].label);
+        for (const t of x) {
+          expect(t.x - tickTextWidth(t.s) / 2).toBeGreaterThanOrEqual(-0.5);
+          expect(t.x + tickTextWidth(t.s) / 2).toBeLessThanOrEqual(300.5);
+        }
+        for (let i = 1; i < x.length; i++)
+          expect(x[i].x - x[i - 1].x).toBeGreaterThanOrEqual(
+            (tickTextWidth(x[i].s) + tickTextWidth(x[i - 1].s)) / 2,
+          );
+        for (const r of container.querySelectorAll("rect.chart-bar"))
+          expect(Number(r.getAttribute("width"))).toBeGreaterThan(0);
+      },
+    );
+
+    it.each([
+      ["pt", 12],
+      ["en", 12],
+      ["pt", 60],
+      ["en", 120],
+    ] as const)(
+      "%s, %i buckets: value labels either fit or are omitted, and the highest bar is always printed",
+      (lang, n) => {
+        const items = months(n, (i) => [1 + ((i * 5) % 14), (i * 3) % 6]);
+        const { container } = wrap(
+          <BarChart
+            title="Moves"
+            desc="d"
+            orientation="vertical"
+            series={["In", "Out"]}
+            items={items}
+          />,
+          lang,
+        );
+        const v = texts(container, "value");
+        expect(v.length).toBeGreaterThanOrEqual(1);
+        expect(v.length).toBeLessThan(2 * n + 1);
+        expect(v.some((t) => t.s === "14")).toBe(true); // the maximum
+        expect(v.some((t) => t.s === "0")).toBe(false); // no zero smear in a crowded chart
+        for (const t of v) {
+          expect(t.x - tickTextWidth(t.s) / 2).toBeGreaterThanOrEqual(-0.5);
+          expect(t.x + tickTextWidth(t.s) / 2).toBeLessThanOrEqual(300.5);
+        }
+        for (let i = 0; i < v.length; i++)
+          for (let j = i + 1; j < v.length; j++) {
+            const sameLine = Math.abs(v[i].y - v[j].y) < 10.5;
+            const apart =
+              Math.abs(v[i].x - v[j].x) >=
+              ((tickTextWidth(v[i].s) + tickTextWidth(v[j].s)) / 2) * 0.88;
+            expect(!sameLine || apart).toBe(true);
+          }
+      },
+    );
+
+    it("money: huge numbers become compact on the bars; the table keeps every exact value", () => {
+      const items = months(8, (i) => [
+        i === 5 ? 47205452 : 120000 * (i + 1),
+        0,
+      ]);
+      const { container } = wrap(
+        <BarChart
+          title="Money"
+          desc="d"
+          orientation="vertical"
+          series={["Spent", "Earned"]}
+          items={items}
+        />,
+        "pt",
+      );
+      const v = texts(container, "value");
+      const big = v.find((t) => /^47/.test(t.s));
+      expect(big).toBeTruthy();
+      expect(big?.s.replace(/\D/g, "").length).toBeLessThanOrEqual(3); // "47,2 M", not "47 205 452"
+      fireEvent.click(screen.getByRole("button", { name: "Ver tabela" }));
+      const row = within(screen.getByRole("table")).getAllByRole("row")[6];
+      expect(row.textContent?.replace(/\D/g, "")).toContain("47205452");
+    });
+
+    it("maxBars: draws only the newest buckets, says so, and keeps all of them in the table", () => {
+      const items = months(40, (i) => [i + 1, i]);
+      const { container } = wrap(
+        <BarChart
+          title="Moves"
+          desc="d"
+          orientation="vertical"
+          series={["In", "Out"]}
+          items={items}
+          maxBars={12}
+          note="Last 12 months; the table has all"
+        />,
+      );
+      expect(container.querySelectorAll("rect.chart-bar")).toHaveLength(24);
+      expect(
+        screen.getByText("Last 12 months; the table has all"),
+      ).toBeTruthy();
+      expect(
+        screen
+          .getByRole("img")
+          .getAttribute("aria-label")
+          ?.endsWith("Last 12 months; the table has all"),
+      ).toBe(true);
+      const x = texts(container, "x");
+      expect(x[x.length - 1].s).toBe(items[39].label); // newest on the right
+      expect(x.some((t) => t.s === items[0].label)).toBe(false);
+      fireEvent.click(screen.getByRole("button", { name: "Show table" }));
+      expect(
+        within(screen.getByRole("table")).getAllByRole("row"),
+      ).toHaveLength(41); // head + all 40
+    });
+
+    it("maxBars: no note and nothing cut when there are fewer buckets than the limit", () => {
+      const { container } = wrap(
+        <BarChart
+          title="Moves"
+          desc="d"
+          orientation="vertical"
+          series={["In", "Out"]}
+          items={months(5, (i) => [i + 1, i])}
+          maxBars={12}
+          note="Last 12 months; the table has all"
+        />,
+      );
+      expect(container.querySelectorAll("rect.chart-bar")).toHaveLength(10);
+      expect(
+        screen.queryByText("Last 12 months; the table has all"),
+      ).toBeNull();
+    });
+
+    it("a calm chart (4 bars, 2 series, decimals) still prints every value, as before", () => {
+      const { container } = wrap(
+        <BarChart
+          title="Lines"
+          desc="d"
+          orientation="vertical"
+          series={["Me", "Them"]}
+          decimals={1}
+          items={[
+            { label: "GK", values: [6.5, 7.0] },
+            { label: "D", values: [12.3, 11.9] },
+            { label: "MF", values: [8.1, 8.2] },
+            { label: "F", values: [9.9, 10.4] },
+          ]}
+        />,
+      );
+      expect(texts(container, "value")).toHaveLength(8);
+      expect(texts(container, "x").map((t) => t.s)).toEqual([
+        "GK",
+        "D",
+        "MF",
+        "F",
+      ]);
+    });
+  });
+
   it("a zero value still has a (zero-height) bar and does not break the scale", () => {
     const { container } = wrap(
       <BarChart

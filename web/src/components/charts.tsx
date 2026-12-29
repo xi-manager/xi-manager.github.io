@@ -49,12 +49,15 @@ export function ChartFrame({
   table,
   children,
   className,
+  note,
 }: {
   title: string;
   desc: string;
   table: TableData;
   children: ReactNode;
   className?: string;
+  /** one visible line under the picture (e.g. "last 12 months; the table has all"); also read after the description */
+  note?: string;
 }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
@@ -65,9 +68,18 @@ export function ChartFrame({
       data-chart="true"
     >
       <figcaption className="chart-title">{title}</figcaption>
-      <div role="img" aria-label={`${title}. ${desc}`} className="chart-art">
+      <div
+        role="img"
+        aria-label={`${title}. ${desc}${note ? ` ${note}` : ""}`}
+        className="chart-art"
+      >
         {children}
       </div>
+      {note && (
+        <p className="muted chart-note" style={{ fontSize: "var(--fs-sm)" }}>
+          {note}
+        </p>
+      )}
       <button
         type="button"
         className="btn ghost chart-toggle"
@@ -355,7 +367,21 @@ export interface BarChartProps {
   /** text after each value, e.g. "%" */
   suffix?: string;
   decimals?: number;
+  /** vertical only: draw just the LAST `maxBars` items (most recent on the right). The table still lists all of them. */
+  maxBars?: number;
+  /** shown (and read by screen readers) only when `maxBars` cut something off */
+  note?: string;
 }
+
+/* Vertical bars: the SVG is 300 viewBox units wide however many items there are, so text is placed by measuring, never by hope.
+   - x labels: every step-th one (step from the widest label and the slot), counted from the LAST item, so the newest is always named;
+   - value labels: all of them while the chart is calm (few bars, as before); when crowded only those that do not touch another
+     label or a taller bar, tallest bars first (so the maximum is always printed), zeros dropped. The table has every value;
+   - big numbers become compact ("47,2 M") when that is shorter than the exact number and the exact one does not fit the bar. */
+const LABEL_FIT = 0.88; // tickTextWidth is generous (see TICK_FS); real glyphs are about this much narrower
+const CALM_BARS = 10; // up to this many bars (items x series) every value label is drawn, as always
+const clamp = (v: number, lo: number, hi: number): number =>
+  Math.min(Math.max(v, lo), Math.max(lo, hi));
 
 export function BarChart({
   title,
@@ -366,6 +392,8 @@ export function BarChart({
   max,
   suffix = "",
   decimals = 0,
+  maxBars,
+  note,
 }: BarChartProps) {
   const { lang } = useI18n();
   const fmt = (v: number) =>
@@ -382,15 +410,109 @@ export function BarChart({
     const H = 150;
     const padB = 26;
     const padT = 16;
-    const slot = W / items.length;
+    const cap = maxBars ?? 0;
+    const cut = cap > 0 && items.length > cap;
+    const shown = cut ? items.slice(-cap) : items;
+    const vTop = cut
+      ? Math.max(max ?? 0, ...shown.flatMap((i) => i.values), 1e-9)
+      : top;
+    const slot = W / shown.length;
     const k = series.length;
     const bw = Math.min(26, (slot * 0.8) / k);
+    const gap = Math.min(1.5, bw * 0.25); // 1.5 as before; thinner only when the bars themselves are tiny
+    const barW = bw - gap;
+
+    // x labels: thinned so that no two touch, counted from the newest
+    const widths = shown.map((it) => tickTextWidth(it.label));
+    const labelW = Math.max(0, ...widths);
+    const step = Math.max(
+      1,
+      Math.ceil((labelW + 6 + Math.max(0, labelW - slot)) / slot),
+    ); // the extra term pays for labels pushed inwards at the two ends
+
+    // value labels
+    const valueText = (v: number): string => {
+      const exact = fmt(v);
+      if (Math.abs(v) < 1000) return exact;
+      const compact = `${new Intl.NumberFormat(localeOf(lang), {
+        notation: "compact",
+        maximumFractionDigits: 1,
+      }).format(
+        decimals > 0 ? Number(v.toFixed(decimals)) : Math.round(v),
+      )}${suffix}`;
+      const we = tickTextWidth(exact);
+      return we > bw && tickTextWidth(compact) < we ? compact : exact;
+    };
+    const starts = shown.map((_, i) =>
+      shown.slice(0, i).reduce((a, it) => a + it.values.length, 0),
+    ); // index of each item's first bar in `bars`
+    const bars = shown.flatMap((it, i) =>
+      it.values.map((v, si) => {
+        const cx = slot * i + slot / 2;
+        const bx = cx - (bw * k) / 2 + si * bw;
+        const h = (v / vTop) * (H - padB - padT);
+        const text = valueText(v);
+        const w = tickTextWidth(text);
+        return {
+          v,
+          si,
+          bx,
+          h,
+          text,
+          w,
+          top: H - padB - Math.max(h, v > 0 ? 1 : 0),
+          lx: clamp(bx + barW / 2, w / 2, W - w / 2),
+          ly: H - padB - h - 3,
+        };
+      }),
+    );
+    const crowded =
+      shown.length * k > CALM_BARS ||
+      Math.max(0, ...bars.map((b) => b.w)) * LABEL_FIT > 1.5 * bw;
+    const kept = new Set<number>();
+    const boxes: { x0: number; x1: number; y0: number; y1: number }[] = [];
+    const inset = Math.min(3, barW / 4);
+    bars
+      .map((_, idx) => idx)
+      .sort((a, b) => bars[b].v - bars[a].v || a - b)
+      .forEach((idx) => {
+        const b = bars[idx];
+        if (crowded) {
+          if (b.v <= 0) return;
+          const hw = (b.w * LABEL_FIT) / 2;
+          const box = {
+            x0: b.lx - hw,
+            x1: b.lx + hw,
+            y0: b.ly - TICK_FS,
+            y1: b.ly + 2,
+          };
+          const touchesLabel = boxes.some(
+            (p) =>
+              p.x0 < box.x1 + 1.5 &&
+              box.x0 < p.x1 + 1.5 &&
+              p.y0 < box.y1 &&
+              box.y0 < p.y1,
+          );
+          const touchesBar = bars.some(
+            (o, oi) =>
+              oi !== idx &&
+              o.v > 0 &&
+              o.top < box.y1 &&
+              o.bx + inset < box.x1 &&
+              o.bx + barW - inset > box.x0,
+          );
+          if (touchesLabel || touchesBar) return;
+          boxes.push(box);
+        }
+        kept.add(idx);
+      });
     return (
       <ChartFrame
         title={title}
         desc={desc}
         table={table}
         className="chart-bars"
+        note={cut ? note : undefined}
       >
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -406,43 +528,49 @@ export function BarChart({
             stroke="var(--chart-grid)"
             strokeWidth="1"
           />
-          {items.map((it, i) => {
+          {shown.map((it, i) => {
             const cx = slot * i + slot / 2;
             return (
               <g key={it.label}>
-                {it.values.map((v, si) => {
-                  const h = (v / top) * (H - padB - padT);
-                  const bx = cx - (bw * k) / 2 + si * bw;
+                {it.values.map((_, si) => {
+                  const idx = starts[i] + si;
+                  const b = bars[idx];
                   return (
                     <g key={si}>
                       <rect
                         className="chart-bar grow-y"
-                        x={bx}
-                        y={H - padB - h}
-                        width={bw - 1.5}
-                        height={Math.max(h, v > 0 ? 1 : 0)}
+                        x={b.bx}
+                        y={b.top}
+                        width={barW}
+                        height={Math.max(b.h, b.v > 0 ? 1 : 0)}
                         rx="2"
                         fill={seriesColor(si)}
                       />
-                      <text
-                        x={bx + (bw - 1.5) / 2}
-                        y={H - padB - h - 3}
-                        textAnchor="middle"
-                        className="chart-tick"
-                      >
-                        {fmt(v)}
-                      </text>
+                      {kept.has(idx) && (
+                        <text
+                          x={b.lx}
+                          y={b.ly}
+                          textAnchor="middle"
+                          className="chart-tick"
+                          data-axis="value"
+                        >
+                          {b.text}
+                        </text>
+                      )}
                     </g>
                   );
                 })}
-                <text
-                  x={cx}
-                  y={H - 9}
-                  textAnchor="middle"
-                  className="chart-tick"
-                >
-                  {it.label}
-                </text>
+                {(shown.length - 1 - i) % step === 0 && (
+                  <text
+                    x={clamp(cx, widths[i] / 2, W - widths[i] / 2)}
+                    y={H - 9}
+                    textAnchor="middle"
+                    className="chart-tick"
+                    data-axis="x"
+                  >
+                    {it.label}
+                  </text>
+                )}
               </g>
             );
           })}
