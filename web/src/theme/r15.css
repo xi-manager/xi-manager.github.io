@@ -106,3 +106,12 @@ html.immersive-on {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* ---------- top spacing in a browser tab ---------- */
+/* In a normal browser tab the browser's own toolbar already takes the top of the screen. Some phones (Android 15+) still report a
+   safe-area inset there, which the top bar then added again as an empty band. Only an installed app / full screen needs the inset. */
+@media (display-mode: browser) {
+  :root {
+    --safe-top: 0px;
+  }
+}
