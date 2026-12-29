@@ -15,7 +15,7 @@ The direct design works, and it has one real privacy advantage: users' passwords
 ## 1. Decisive risks, ranked
 
 ### R1 (critical): shared origin on GitHub Pages
-A project site at `joao-rovers.github.io/<repo>/` shares the origin `https://joao-rovers.github.io` with the owner's user site and **every other Pages project of that account, now and in the future**. localStorage, IndexedDB, Cache Storage and the cookie jar are per origin, so any other repo's Pages content (a demo, a fork preview, a compromised dependency in an unrelated repo) can read the stored game password.
+A project site at `<user>.github.io/<repo>/` shares the origin `https://<user>.github.io` with the owner's user site and **every other Pages project of that account, now and in the future**. localStorage, IndexedDB, Cache Storage and the cookie jar are per origin, so any other repo's Pages content (a demo, a fork preview, a compromised dependency in an unrelated repo) can read the stored game password.
 - **Recommendation (free):** create a dedicated GitHub organisation (for example `xtratime-app`) and publish its *org site* repo `xtratime-app.github.io`. You get your own origin, served at path `/`. This also fixes the base-path problem: the app hard-codes `/sw.js`, `/manifest.webmanifest`, `/icons/...` and router paths at the root.
 - A custom domain also works, but it costs money (approval gate 3) and brings a domain-lapse/takeover risk.
 - Never deploy PR previews on the same origin.

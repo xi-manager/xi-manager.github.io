@@ -22,7 +22,7 @@ const MAX_BODY = 512 * 1024;
 
 // Honest identification (owner decision, ADR 0006): this is an unofficial web client, not the Android app. The game does not check these two headers.
 const CLIENT_VERSION = '0.1.0';
-const REPO_URL = 'https://github.com/joao-reis/xi-manager';
+const REPO_URL = 'https://github.com/xi-manager/xi-manager.github.io';
 const BASE_HEADERS = { Accept: '*/*', 'Content-Type': 'application/json', 'Api-Protocol': '3', 'App-Version': CLIENT_VERSION, Platform: 'Web', 'User-Agent': `XI-Manager/${CLIENT_VERSION} (unofficial self-hosted client; ${REPO_URL})` };
 
 // Writes the client may do. Anything else (purchases, X-Coins, resign...) is refused.

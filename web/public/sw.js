@@ -7,7 +7,7 @@
 // Strategy: NETWORK FIRST for the page (index.html), icons and manifest, so a new release is picked up at once.
 // The hashed files in /assets/ (their name changes with every build, so they can never be stale) are served from the
 // cache first: the 600+ KB bundle is downloaded once per release instead of on every visit. No stale-while-revalidate.
-const BUILD_ID = '2026-12-29.28';
+const BUILD_ID = '2026-12-29.29';
 const CACHE = `xi-manager-shell-${BUILD_ID}`;
 // The app may live at the root of a host or in a sub-folder (GitHub Pages: /<repo>/): every path is relative to the worker's scope.
 const BASE = new URL(self.registration.scope).pathname;

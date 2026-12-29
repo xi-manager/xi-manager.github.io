@@ -15,7 +15,7 @@ Each person runs their own server. There is no shared server and nobody else can
 
 ## Run it (Docker)
 ```bash
-git clone https://github.com/joao-reis/xi-manager.git
+git clone https://github.com/xi-manager/xi-manager.github.io.git
 cd xi-manager/server
 cp .env.example .env        # edit it: set a long random XIM_ACCESS_PASSWORD
 docker compose up -d --build

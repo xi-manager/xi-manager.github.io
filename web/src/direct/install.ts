@@ -26,7 +26,7 @@ export function installDirect(storage: StorageLike = window.localStorage): Core 
     // ask the browser not to evict our storage under pressure (it may refuse; that is fine)
     onLogin: () => { void navigator.storage?.persist?.().catch(() => undefined); },
     fetch: window.fetch.bind(window),
-    repoUrl: 'https://github.com/joao-reis/xi-manager',
+    repoUrl: 'https://github.com/xi-manager/xi-manager.github.io',
   });
   setTransport(async (input, init) => {
     const url = new URL(input, window.location.href);

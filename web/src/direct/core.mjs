@@ -13,7 +13,7 @@ export function createCore(opts = {}) {
   const UPSTREAM = opts.upstream ?? 'https://api.xperteleven.com/api/';
   const CLIENT_NAME = opts.clientName ?? 'XI-Manager';
   const CLIENT_VERSION = opts.version ?? '0.1.0';
-  const REPO_URL = opts.repoUrl ?? 'https://github.com/joao-reis/xi-manager';
+  const REPO_URL = opts.repoUrl ?? 'https://github.com/xi-manager/xi-manager.github.io';
   const MAX_BODY = 512 * 1024;
   const DATA_DIR = 'data';
   const KEY = (f) => 'xim:' + f;
