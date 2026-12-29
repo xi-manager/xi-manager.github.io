@@ -1,0 +1,284 @@
+/* Round 6: substitutions, finances, sponsor, league news, cup, history, youth, press, match panels, "what is missing".
+   Only tokens of theme/tokens.css; no new colours. Targets stay >= 44 px. */
+
+.r6-select,
+.r6-input {
+  width: 100%;
+  min-height: var(--tap, 48px);
+  padding: 0 var(--s-3);
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font: inherit;
+}
+textarea.r6-input {
+  padding: var(--s-3);
+  min-height: 120px;
+  resize: vertical;
+}
+.r6-input:disabled,
+.r6-select:disabled {
+  opacity: 0.6;
+}
+.row.wrap {
+  flex-wrap: wrap;
+}
+.plainlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.plainlist th.plain,
+th.plain {
+  font-weight: 600;
+  text-align: left;
+}
+.empty-inline {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-sm);
+}
+
+/* substitutions */
+.sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.subrow {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+.subrow.bad {
+  border-color: var(--danger);
+}
+.subpair {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+.subarrow {
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.issues {
+  margin: 0;
+  padding-left: var(--s-4);
+  color: var(--danger);
+}
+
+/* finances and sponsor */
+.bigstat {
+  display: grid;
+  gap: var(--s-1);
+}
+.bigstat .num {
+  font-size: var(--fs-display, 2rem);
+  line-height: 1.1;
+}
+.finday {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border);
+}
+.finlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.finrow {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr auto;
+  gap: var(--s-2);
+  align-items: baseline;
+  min-height: 44px;
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+.fin-amt b.inc {
+  color: var(--accent);
+}
+.fin-amt b.out {
+  color: var(--text);
+}
+.countdown {
+  font-size: var(--fs-lg);
+  font-weight: 750;
+}
+
+/* league news, cup, notifications */
+.newslist,
+.cuplist,
+.presslist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.newsrow {
+  display: grid;
+  gap: var(--s-2);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+.feedtext {
+  display: inline;
+}
+.feedtext .teamchip {
+  display: inline-flex;
+  vertical-align: middle;
+}
+.cup-date {
+  grid-column: 1 / -1;
+}
+
+/* history */
+.statgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-3);
+}
+.statbox {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+}
+.statbox .num {
+  font-size: var(--fs-xl);
+}
+
+/* youth */
+.levels {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.levelopt {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap, 48px);
+  padding: 0 var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+.levelopt.on {
+  border-color: var(--accent);
+}
+.levelopt input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+
+/* press */
+.presscard {
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: var(--tap, 48px);
+  padding: var(--s-3);
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.presstext {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.pressarticle {
+  display: grid;
+  gap: var(--s-3);
+}
+
+/* match panels */
+.kv {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.kvrow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+.kvrow dd {
+  margin: 0;
+  font-weight: 650;
+}
+.cheatflag {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-weight: 700;
+}
+.cheatflag.on {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.markitem {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--fs-sm);
+}
+.lineuprow {
+  list-style: none;
+}
+.rating {
+  font-size: var(--fs-lg);
+}
+.replaybar .seg {
+  overflow-x: auto;
+}
+.replaybar .seg-btn {
+  flex: 1 0 auto;
+  padding-inline: var(--s-3);
+}
+
+/* hub */
+.hubcard.static {
+  cursor: default;
+}
+.todolist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.todolist li {
+  display: grid;
+  gap: var(--s-1);
+}

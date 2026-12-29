@@ -1,0 +1,48 @@
+{
+  "entries": [
+    {
+      "type": 6,
+      "date": "2026-12-29T02:29:58+01:00",
+      "header": "[TEAM] ([USER])",
+      "body": "[TEAM] got a new manager in [USER]",
+      "team": { "id": 1000001, "name": "Rovers United" },
+      "data": [{ "data": { "[TEAM]": { "id": 1000001, "value": "Rovers United" }, "[USER]": { "id": 900003, "value": "You" } } }]
+    },
+    {
+      "type": 7,
+      "date": "2026-12-28T12:25:07+01:00",
+      "header": "[TEAM] ([USER])",
+      "body": "[PLAYER], 30 years (Defender)",
+      "team": { "id": 1000015, "name": "Delta FC" },
+      "player": { "playerId": 17099627, "name": { "fullName": "Jimi Lani" }, "skill": 13, "age": 30, "prefPlayPosition": { "id": 2, "shortName": "D" }, "specialSkills": [] },
+      "data": [{ "data": { "[TEAM]": { "id": 1000015, "value": "Delta FC" }, "[USER]": { "id": 900001, "value": "Manager One" }, "[PLAYER]": { "id": 17099627, "value": "Jimi Lani" }, "SKILL": { "id": 13, "value": "13" }, "PRICE": { "id": 0, "value": "478000" } } }]
+    },
+    {
+      "type": 7,
+      "date": "2026-12-27T07:21:35+01:00",
+      "header": "[TEAM] ([USER])",
+      "body": "[PLAYER], 17 years (Goalkeeper)",
+      "team": { "id": 1000011, "name": "Mill Town" },
+      "player": { "playerId": 17098460, "name": { "fullName": "Christopher Chisholm" }, "skill": 4, "age": 17, "prefPlayPosition": { "id": 1, "shortName": "GK" }, "specialSkills": [] },
+      "data": [{ "data": { "[TEAM]": { "id": 1000011, "value": "Mill Town" }, "[USER]": { "id": 13, "value": "Xpert Eleven AI" }, "[PLAYER]": { "id": 17098460, "value": "Christopher Chisholm" }, "SKILL": { "id": 4, "value": "4" }, "PRICE": { "id": 0, "value": "From youth academy" } } }]
+    },
+    {
+      "type": 8,
+      "date": "2026-12-25T12:48:32+01:00",
+      "header": "[TEAM] ([USER])",
+      "body": "[PLAYER], 35 years (Midfielder)",
+      "team": { "id": 1000010, "name": "Harbor Town" },
+      "player": { "playerId": 6897105, "name": { "fullName": "Nenad Puljiz" }, "skill": 6, "age": 35, "prefPlayPosition": { "id": 3, "shortName": "MF" }, "specialSkills": [] },
+      "data": [{ "data": { "[TEAM]": { "id": 1000010, "value": "Harbor Town" }, "[USER]": { "id": 900002, "value": "Manager Two" }, "[PLAYER]": { "id": 0, "value": "Nenad Puljiz" }, "SKILL": { "id": 6, "value": "6" }, "PRICE": { "id": 0, "value": "Sacked" } } }]
+    },
+    {
+      "type": 8,
+      "date": "2026-12-25T05:02:38+01:00",
+      "header": "[TEAM] ([USER])",
+      "body": "[PLAYER], 36 years (Defender)",
+      "team": { "id": 1000006, "name": "Sentinel Sounders" },
+      "player": { "playerId": 6897100, "name": { "fullName": "Torvald Sanner" }, "skill": 7, "age": 36, "prefPlayPosition": { "id": 2, "shortName": "D" }, "specialSkills": [] },
+      "data": [{ "data": { "[TEAM]": { "id": 1000006, "value": "Sentinel Sounders" }, "[USER]": { "id": 13, "value": "Xpert Eleven AI" }, "[PLAYER]": { "id": 0, "value": "Torvald Sanner" }, "SKILL": { "id": 7, "value": "7" }, "PRICE": { "id": 0, "value": "Quit" } } }]
+    }
+  ]
+}

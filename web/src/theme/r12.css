@@ -1,0 +1,49 @@
+/* Round 7c: "get a team" (/start). Tokens only. */
+
+/* message under a form field: help text, or the reason the value is not accepted (never colour only: the words say it) */
+.field-msg {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.field-msg.bad {
+  color: var(--danger);
+  font-weight: 700;
+}
+input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* league cards: a full-width button, text left; a blocked league says why on the card itself */
+.hubcard.st-league {
+  text-align: start;
+  inline-size: 100%;
+}
+.hubcard.st-league:disabled {
+  cursor: not-allowed;
+  background: var(--surface-1);
+}
+.hubcard.st-league .chip {
+  margin-inline-end: var(--s-2);
+}
+
+/* result of a private league: name and id to hand to friends */
+.st-share {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-1) var(--s-3);
+  margin: 0;
+}
+.st-share dt {
+  color: var(--text-muted);
+}
+.st-share dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.st-id {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}

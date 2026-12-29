@@ -1,0 +1,14 @@
+{
+  "funds": 87405751,
+  "balance": 87405751,
+  "bids": 0,
+  "events": [
+    { "transTypeId": 3, "income": 300000, "outcome": 0, "transDate": "2026-12-27T07:21:35+01:00", "transText": "Sponsor activity" },
+    { "transTypeId": 6, "income": 0, "outcome": 50000, "transDate": "2026-12-27T07:21:35+01:00", "transText": "Ordered form training x 2" },
+    { "transTypeId": 3, "income": 300000, "outcome": 0, "transDate": "2026-12-25T07:21:15+01:00", "transText": "Sponsor activity" },
+    { "transTypeId": 6, "income": 0, "outcome": 225000, "transDate": "2026-12-25T07:21:15+01:00", "transText": "Ordered form training x 9" },
+    { "transTypeId": 3, "income": 300000, "outcome": 0, "transDate": "2026-12-23T07:20:58+01:00", "transText": "Sponsor activity" },
+    { "transTypeId": 6, "income": 0, "outcome": 100000, "transDate": "2026-12-23T07:20:58+01:00", "transText": "Ordered form training x 4" },
+    { "transTypeId": 4, "income": 1500000, "outcome": 0, "transDate": "2026-12-21T02:26:33+01:00", "transText": "Money from the main sponsor" }
+  ]
+}

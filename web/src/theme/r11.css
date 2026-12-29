@@ -1,0 +1,111 @@
+/* Round 7: season dashboard, squad analyser, best XI, watchlist, trends, share card, notification polish. Tokens only. */
+
+/* ---------- section tab strip with more than four tabs: scrolls sideways instead of squeezing ---------- */
+.sectiontabs {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.sectiontabs .seg-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* ---------- watchlist star on market cards ---------- */
+.watchwrap {
+  position: relative;
+}
+.watchwrap > .pcard {
+  padding-inline-end: calc(var(--tap) + var(--s-2));
+}
+.watchstar {
+  position: absolute;
+  inset-block-start: var(--s-1);
+  inset-inline-end: var(--s-1);
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.watchstar[aria-pressed='true'] {
+  color: var(--warn);
+}
+.watchstar svg {
+  inline-size: 26px;
+  block-size: 26px;
+}
+.watchstar:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- watchlist screen ---------- */
+.wl-list {
+  display: grid;
+  gap: var(--s-3);
+}
+.wl-item {
+  display: grid;
+  gap: var(--s-2);
+}
+.wl-item dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- dashboard ---------- */
+.se-big {
+  font-family: var(--font-num);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+}
+
+/* ---------- analyser ---------- */
+.an-lines {
+  display: grid;
+  gap: var(--s-3);
+}
+@media (min-width: 640px) {
+  .an-lines {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.an-line {
+  display: grid;
+  gap: var(--s-2);
+}
+.heat-scroll {
+  overflow-x: auto;
+  max-block-size: 70vh;
+  overflow-y: auto;
+}
+.heat-svg {
+  display: block;
+  max-inline-size: none;
+}
+
+/* ---------- share card ---------- */
+.sharecard {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+}
+
+/* ---------- notifications ---------- */
+.nf-day {
+  margin-block: var(--s-2) 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watchstar {
+    transition: none;
+  }
+}

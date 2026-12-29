@@ -1,0 +1,44 @@
+{
+  "press": [
+    {
+      "newsId": 5077511,
+      "newsDate": "2026-12-03T20:29:14+01:00",
+      "team": { "id": 1000014, "name": "Hill Athletic", "manager": { "userId": "m1", "name": { "fullName": "Manager One" } } },
+      "title": "Vitória",
+      "content": "vamos dar tudo em campo para termos os 3 pontos",
+      "numberOfComments": 0,
+      "comments": [],
+      "newComment": false,
+      "official": false,
+      "kudosCount": 2,
+      "kudosAvailable": true
+    },
+    {
+      "newsId": 5077506,
+      "newsDate": "2026-11-26T11:22:56+01:00",
+      "team": { "id": 1000016, "name": "Old Quarter", "manager": { "userId": "m2", "name": { "fullName": "Manager Two" } } },
+      "title": "Opposition Getting Tougher",
+      "content": "Old Quarter boss heaped praise on the human managed teams in the league for the challenges that they throw at the club. <br /><br />“We were fortunate in the recent matches, on another day the results could have been different. Welcome to the new teams too.”",
+      "numberOfComments": 1,
+      "comments": [{ "userName": "Manager Three", "content": "Good luck this season!", "date": "2026-11-27T09:00:00+01:00" }],
+      "newComment": false,
+      "official": false,
+      "kudosCount": 2,
+      "kudosAvailable": true
+    },
+    {
+      "newsId": 5077500,
+      "newsDate": "2026-11-14T16:52:00+01:00",
+      "team": { "id": 1000015, "name": "Delta FC", "manager": { "userId": "m3", "name": { "fullName": "Manager Three" } } },
+      "title": "bónus",
+      "content": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
+      "numberOfComments": 0,
+      "comments": [],
+      "newComment": false,
+      "official": false,
+      "kudosCount": 0,
+      "kudosAvailable": true
+    }
+  ],
+  "bonusStatus": { "success": true, "resultObjects": {}, "errorCode": 0 }
+}

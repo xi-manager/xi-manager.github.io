@@ -1,0 +1,18 @@
+{
+  "310": {
+    "entries": [
+      {
+        "type": 22,
+        "date": "2026-12-29T02:30:00+01:00",
+        "header": "Recommended player",
+        "body": "We have received information from a reliable source, about a player on the transfer market that is at least as good as the agent states. The source wanted to let you know that the player is [PLAYER1].",
+        "data": [{ "data": { "[PLAYER1]": { "id": 14275077, "value": "Justino Norte" } } }],
+        "read": false
+      }
+    ],
+    "team": { "id": 1000001, "name": "Rovers United" }
+  },
+  "500": { "entries": [], "team": { "id": 1000001, "name": "Rovers United" } },
+  "700": { "entries": [], "team": { "id": 1000001, "name": "Rovers United" } },
+  "1400": { "entries": [], "team": { "id": 1000001, "name": "Rovers United" } }
+}

@@ -1,0 +1,15 @@
+{
+  "season": 0,
+  "leagueId": 0,
+  "noRounds": 0,
+  "noTeams": 0,
+  "startDate": "0001-01-01T00:00:00+01:00",
+  "endDate": "0001-01-01T00:00:00+01:00",
+  "round": { "games": [], "type": 0, "played": false, "order": 0 },
+  "nextRound": { "games": [], "type": 0, "played": false, "order": 0 },
+  "twoLegs": false,
+  "neutralOneLegs": false,
+  "cupDraw": 0,
+  "randomFromRound": 0,
+  "isAdmin": false
+}

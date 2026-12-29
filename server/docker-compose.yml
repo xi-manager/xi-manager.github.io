@@ -1,0 +1,15 @@
+# One instance = one game account. Put XIM_ACCESS_PASSWORD in a local .env file (never commit it).
+services:
+  xi-manager:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      XIM_ACCESS_PASSWORD: ${XIM_ACCESS_PASSWORD:?set XIM_ACCESS_PASSWORD in .env}
+    volumes:
+      - xi-manager-data:/data
+    ports:
+      - "127.0.0.1:8787:8787"   # local only; publish through Tailscale/Caddy/Cloudflare Tunnel for HTTPS
+volumes:
+  xi-manager-data:

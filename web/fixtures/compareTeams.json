@@ -1,0 +1,45 @@
+{
+  "team1": {
+    "id": 1000001,
+    "name": "Rovers United",
+    "ai": false,
+    "managerRating": 4,
+    "averageForm": 14,
+    "averageSkill": 5,
+    "averageAge": 27.6,
+    "squadValue": 1670073,
+    "econ": 0,
+    "manager": { "name": { "fullName": "You" }, "rank": 26, "ai": false }
+  },
+  "team2": {
+    "id": 1000006,
+    "name": "Sentinel Sounders",
+    "ai": true,
+    "managerRating": -40,
+    "averageForm": 12,
+    "averageSkill": 5,
+    "averageAge": 23.76923076923077,
+    "squadValue": 7238894,
+    "econ": 0,
+    "manager": { "name": { "fullName": "Xpert Eleven AI" }, "rank": 100, "ai": true }
+  },
+  "team1Wins": 75,
+  "draws": 21,
+  "team2Wins": 72,
+  "team1Score": { "FulltimeScore": 259, "HalftimeScore": 0, "FulltimeChance": 453, "HalftimeChance": 0, "FulltimePossession": 51, "HalftimePossession": 0 },
+  "team2Score": { "FulltimeScore": 289, "HalftimeScore": 0, "FulltimeChance": 496, "HalftimeChance": 0, "FulltimePossession": 49, "HalftimePossession": 0 },
+  "pastMeetings": [
+    { "gameId": 20000002, "played": true, "date": "2026-12-23T20:00:00+01:00", "homeTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "awayTeam": { "id": 1000001, "name": "Rovers United" }, "homeTeamScore": { "FulltimeScore": 0 }, "awayTeamScore": { "FulltimeScore": 4 } },
+    { "gameId": 24344195, "played": true, "date": "2026-12-08T20:00:00+01:00", "homeTeam": { "id": 1000001, "name": "Rovers United" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "homeTeamScore": { "FulltimeScore": 2 }, "awayTeamScore": { "FulltimeScore": 0 } },
+    { "gameId": 24331298, "played": true, "date": "2026-12-02T20:00:00+01:00", "homeTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "awayTeam": { "id": 1000001, "name": "Rovers United" }, "homeTeamScore": { "FulltimeScore": 0 }, "awayTeamScore": { "FulltimeScore": 2 } },
+    { "gameId": 24331323, "played": true, "date": "2026-11-15T20:00:00+01:00", "homeTeam": { "id": 1000001, "name": "Rovers United" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "homeTeamScore": { "FulltimeScore": 4 }, "awayTeamScore": { "FulltimeScore": 0 } },
+    { "gameId": 24318615, "played": true, "date": "2026-11-04T20:00:00+01:00", "homeTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "awayTeam": { "id": 1000001, "name": "Rovers United" }, "homeTeamScore": { "FulltimeScore": 1 }, "awayTeamScore": { "FulltimeScore": 1 } },
+    { "gameId": 24318590, "played": true, "date": "2026-10-30T20:00:00+01:00", "homeTeam": { "id": 1000001, "name": "Rovers United" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "homeTeamScore": { "FulltimeScore": 0 }, "awayTeamScore": { "FulltimeScore": 0 } },
+    { "gameId": 24305795, "played": true, "date": "2026-10-16T20:00:00+02:00", "homeTeam": { "id": 1000001, "name": "Rovers United" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "homeTeamScore": { "FulltimeScore": 3 }, "awayTeamScore": { "FulltimeScore": 1 } },
+    { "gameId": 24305844, "played": true, "date": "2026-10-05T20:00:00+02:00", "homeTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "awayTeam": { "id": 1000001, "name": "Rovers United" }, "homeTeamScore": { "FulltimeScore": 0 }, "awayTeamScore": { "FulltimeScore": 3 } },
+    { "gameId": 24293094, "played": true, "date": "2026-09-21T20:00:00+02:00", "homeTeam": { "id": 1000001, "name": "Rovers United" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "homeTeamScore": { "FulltimeScore": 3 }, "awayTeamScore": { "FulltimeScore": 0 } },
+    { "gameId": 24293127, "played": true, "date": "2026-09-16T20:00:00+02:00", "homeTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "awayTeam": { "id": 1000001, "name": "Rovers United" }, "homeTeamScore": { "FulltimeScore": 1 }, "awayTeamScore": { "FulltimeScore": 2 } },
+    { "gameId": 24282777, "played": true, "date": "2026-08-29T20:00:00+02:00", "homeTeam": { "id": 1000001, "name": "Rovers United" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "homeTeamScore": { "FulltimeScore": 2 }, "awayTeamScore": { "FulltimeScore": 4 } },
+    { "gameId": 24282818, "played": true, "date": "2026-08-26T20:00:00+02:00", "homeTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "awayTeam": { "id": 1000001, "name": "Rovers United" }, "homeTeamScore": { "FulltimeScore": 3 }, "awayTeamScore": { "FulltimeScore": 0 } }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "bidsList": [
+    {
+      "transferId": 14270101,
+      "name": { "fullName": "Rui Valente", "firstName": "Rui", "lastName": "Valente" },
+      "price": 56200,
+      "bidLimit": 61900,
+      "deadline": "2026-12-29T22:15:00+01:00",
+      "skill": 41,
+      "age": 24,
+      "prefPlayPosition": { "id": 3, "fullName": "Midfielder", "shortName": "MF" }
+    },
+    {
+      "transferId": 14270102,
+      "name": { "fullName": "Ivo Sampaio", "firstName": "Ivo", "lastName": "Sampaio" },
+      "price": 120000,
+      "bidLimit": 0,
+      "deadline": "2026-12-30T08:40:00+01:00",
+      "skill": 52,
+      "age": 29,
+      "prefPlayPosition": { "id": 2, "fullName": "Defender", "shortName": "D" }
+    }
+  ],
+  "evaluatedPlayerList": [],
+  "directBidsList": [],
+  "directOffersList": [],
+  "playersForSaleList": [
+    {
+      "transferId": 14270201,
+      "name": { "fullName": "Nuno Beirao", "firstName": "Nuno", "lastName": "Beirao" },
+      "price": 250000,
+      "bidLimit": 0,
+      "deadline": "2026-12-30T20:00:00+01:00",
+      "skill": 47,
+      "age": 31,
+      "prefPlayPosition": { "id": 4, "fullName": "Forward", "shortName": "F" }
+    }
+  ]
+}

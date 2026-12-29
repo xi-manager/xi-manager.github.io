@@ -1,0 +1,179 @@
+/* XI Manager design tokens. Dark-first; the light variant follows the OS unless the owner picks one (html[data-theme]).
+   System fonts only. Round 5 adds: position colour language, chart colours, display numerals, density. */
+:root {
+  color-scheme: dark;
+
+  /* colour */
+  --bg: #0b1410;
+  --surface-1: #111d17;
+  --surface-2: #182a21;
+  --surface-3: #21382d;
+  --border: #2c473a;
+  --text: #eaf3ee;
+  --text-muted: #a9c0b3;
+  --accent: #35d07f;
+  --accent-strong: #1fae65;
+  --accent-ink: #04140b;
+  --warn: #f5b942;
+  --danger: #ff7a7a;
+  --info: #7cc0ff;
+  --win: #35d07f;
+  --draw: #f5b942;
+  --loss: #ff7a7a;
+  --pitch-a: #14402b;
+  --pitch-b: #174a31;
+  --pitch-line: rgba(234, 243, 238, 0.55);
+  --home-dot: #35d07f;
+  --away-dot: #f5b942;
+  --focus: #9be8c2;
+  --scrim: rgba(3, 8, 5, 0.7);
+
+  /* position colour language (fills with dark ink, text is always written too: GR / D / M / A) */
+  --pos-gk: #f5b942;
+  --pos-d: #7cc0ff;
+  --pos-mf: #35d07f;
+  --pos-f: #ff7a7a;
+  --pos-ink: #0b1410;
+
+  /* chart colours (series 1..4); never the only cue: legends, labels and a table fallback exist */
+  --chart-1: #35d07f;
+  --chart-2: #f5b942;
+  --chart-3: #7cc0ff;
+  --chart-4: #ff9a8a;
+  --chart-grid: rgba(169, 192, 179, 0.25);
+
+  /* depth */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.18);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --card-glow: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+
+  /* spacing (4px scale) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  /* shape */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --tap: 48px;
+
+  /* type: display face for numbers = system UI font, heavy weight, tabular */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-num: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-score: 2.5rem;
+  --fs-display: 2rem;
+
+  /* motion */
+  --dur-fast: 120ms;
+  --dur-med: 240ms;
+  --dur-draw: 700ms;
+
+  /* safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --tabbar-h: 60px;
+  --rail-w: 104px;
+  --pane-w: 400px;
+
+  /* density (Confortável is the default; html[data-density='compact'] overrides) */
+  --row-pad-y: var(--s-2);
+  --row-min: 64px;
+}
+
+/* light palette: OS preference (unless the owner forced dark) ... */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --bg: #f1f6f3;
+    --surface-1: #ffffff;
+    --surface-2: #e8f0eb;
+    --surface-3: #d9e6de;
+    --border: #bcd0c3;
+    --text: #0e1c15;
+    --text-muted: #435a4d;
+    --accent: #0b7a43;
+    --accent-strong: #08602f;
+    --accent-ink: #ffffff;
+    --warn: #7a4e00;
+    --danger: #b3261e;
+    --info: #0b5cad;
+    --win: #0b7a43;
+    --draw: #7a4e00;
+    --loss: #b3261e;
+    --pitch-a: #2f8a56;
+    --pitch-b: #35965e;
+    --pitch-line: rgba(255, 255, 255, 0.85);
+    --home-dot: #ffffff;
+    --away-dot: #10241a;
+    --focus: #0b5cad;
+    --scrim: rgba(10, 20, 14, 0.55);
+    --chart-1: #0b7a43;
+    --chart-2: #9a6400;
+    --chart-3: #0b5cad;
+    --chart-4: #b3261e;
+    --chart-grid: rgba(14, 28, 21, 0.18);
+    --shadow-1: 0 1px 2px rgba(14, 28, 21, 0.12), 0 2px 8px rgba(14, 28, 21, 0.08);
+    --shadow-2: 0 4px 14px rgba(14, 28, 21, 0.18);
+    --card-glow: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+  }
+}
+/* ... or the owner's explicit choice */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f1f6f3;
+  --surface-1: #ffffff;
+  --surface-2: #e8f0eb;
+  --surface-3: #d9e6de;
+  --border: #bcd0c3;
+  --text: #0e1c15;
+  --text-muted: #435a4d;
+  --accent: #0b7a43;
+  --accent-strong: #08602f;
+  --accent-ink: #ffffff;
+  --warn: #7a4e00;
+  --danger: #b3261e;
+  --info: #0b5cad;
+  --win: #0b7a43;
+  --draw: #7a4e00;
+  --loss: #b3261e;
+  --pitch-a: #2f8a56;
+  --pitch-b: #35965e;
+  --pitch-line: rgba(255, 255, 255, 0.85);
+  --home-dot: #ffffff;
+  --away-dot: #10241a;
+  --focus: #0b5cad;
+  --scrim: rgba(10, 20, 14, 0.55);
+  --chart-1: #0b7a43;
+  --chart-2: #9a6400;
+  --chart-3: #0b5cad;
+  --chart-4: #b3261e;
+  --chart-grid: rgba(14, 28, 21, 0.18);
+  --shadow-1: 0 1px 2px rgba(14, 28, 21, 0.12), 0 2px 8px rgba(14, 28, 21, 0.08);
+  --shadow-2: 0 4px 14px rgba(14, 28, 21, 0.18);
+  --card-glow: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+}
+
+:root[data-density='compact'] {
+  --row-pad-y: var(--s-1);
+  --row-min: 52px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+    --dur-draw: 0ms;
+  }
+}

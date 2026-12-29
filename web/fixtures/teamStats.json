@@ -1,0 +1,56 @@
+{
+  "winProcent": 38,
+  "lossProcent": 45,
+  "drawProcent": 17,
+  "favouriteOpponent": { "id": 1000006, "name": "Sentinel Sounders" },
+  "worstOpponent": { "id": 1000015, "name": "Harbor Replicas" },
+  "goalsPerMatch": 1.23451328,
+  "goalsAgainstPerMatch": 1.61093557,
+  "statsStandings": {
+    "home": { "position": 0, "teamId": 1000001, "gamesPlayed": 1582, "gamesWon": 648, "gamesDrawn": 268, "gamesLost": 666, "points": 2212, "goalsFor": 2106, "goalsAgainst": 2391, "goalsDiff": -285, "tableDiff": 0, "ai": false },
+    "away": { "position": 0, "teamId": 1000001, "gamesPlayed": 1582, "gamesWon": 550, "gamesDrawn": 284, "gamesLost": 748, "points": 1934, "goalsFor": 1800, "goalsAgainst": 2706, "goalsDiff": -906, "tableDiff": 0, "ai": false },
+    "total": { "position": 0, "teamId": 1000001, "gamesPlayed": 3164, "gamesWon": 1198, "gamesDrawn": 552, "gamesLost": 1414, "points": 4146, "goalsFor": 3906, "goalsAgainst": 5097, "goalsDiff": -1191, "tableDiff": 0, "ai": false },
+    "entries": [
+      { "name": "Matches played", "home": 1582, "away": 1582, "total": 3164 },
+      { "name": "Matches won", "home": 648, "away": 550, "total": 1198 },
+      { "name": "Matches drawn", "home": 268, "away": 284, "total": 552 },
+      { "name": "Matches lost", "home": 666, "away": 748, "total": 1414 },
+      { "name": "Goals scored", "home": 2106, "away": 1800, "total": 3906 },
+      { "name": "Goals conceded", "home": 2391, "away": 2706, "total": 5097 },
+      { "name": "Goal difference", "home": -285, "away": -906, "total": -1191 },
+      { "name": "Points", "home": 2212, "away": 1934, "total": 4146 }
+    ]
+  },
+  "formations": [
+    { "count": 5, "formationID": 1, "name": "4-4-2", "procent": 3.57142878 },
+    { "count": 86, "formationID": 2, "name": "3-5-2", "procent": 61.42857 },
+    { "count": 0, "formationID": 3, "name": "4-5-1", "procent": 0.0 },
+    { "count": 0, "formationID": 4, "name": "3-4-3", "procent": 0.0 },
+    { "count": 0, "formationID": 5, "name": "5-3-2", "procent": 0.0 },
+    { "count": 0, "formationID": 6, "name": "5-2-3", "procent": 0.0 },
+    { "count": 0, "formationID": 7, "name": "4-2-4", "procent": 0.0 },
+    { "count": 49, "formationID": 8, "name": "4-3-3", "procent": 35.0 },
+    { "count": 0, "formationID": 9, "name": "5-4-1", "procent": 0.0 }
+  ],
+  "goals": [
+    { "scoredProcent": 4.14201164, "scored": 70, "concededProcent": 3.09764314, "conceded": 92, "name": "Penalty" },
+    { "scoredProcent": 6.508876, "scored": 110, "concededProcent": 6.19528627, "conceded": 184, "name": "Freekick directly into the net" },
+    { "scoredProcent": 2.01183438, "scored": 34, "concededProcent": 3.43434334, "conceded": 102, "name": "Set piece freekick" },
+    { "scoredProcent": 18.4615383, "scored": 312, "concededProcent": 17.7441082, "conceded": 527, "name": "Long range shot" },
+    { "scoredProcent": 16.863905, "scored": 285, "concededProcent": 17.6430969, "conceded": 524, "name": "Shot in the penalty area" },
+    { "scoredProcent": 17.8698235, "scored": 302, "concededProcent": 20.77441, "conceded": 617, "name": "Header from a cross" },
+    { "scoredProcent": 10.7100592, "scored": 181, "concededProcent": 10.37037, "conceded": 308, "name": "Header after a corner" },
+    { "scoredProcent": 10.0591717, "scored": 170, "concededProcent": 8.619528, "conceded": 256, "name": "Shot after a corner" },
+    { "scoredProcent": 11.9526625, "scored": 202, "concededProcent": 10.5723906, "conceded": 314, "name": "Breakaway" },
+    { "scoredProcent": 1.42011833, "scored": 24, "concededProcent": 1.54882157, "conceded": 46, "name": "Own goal" }
+  ],
+  "managerRating": 4,
+  "averageForm": 13,
+  "averageSkill": 5,
+  "averageAge": 26.9375,
+  "squadValue": 1670073,
+  "econ": 87000051,
+  "id": 1000001,
+  "name": "Rovers United",
+  "leagueId": 300001
+}

@@ -1,0 +1,126 @@
+/* Round 7g-A (BRIEF 15, UX review part A). Tokens only. Imported LAST in routes.tsx so it overrides the older rules of the same specificity. */
+
+/* ---------- L1: pitch rows fit the width (the formation keeps its shape: 4-4-2 is four across at 360 px) ---------- */
+/* one column per player: the columns share the row up to 76 px each, and the leftover space is spread evenly */
+.pitchboard .pitch-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 76px);
+  justify-content: space-evenly;
+  gap: var(--s-1);
+}
+.pitchboard .token {
+  width: 100%;
+  min-width: 0;
+}
+.pitchboard .token .nm {
+  max-width: 100%;
+}
+/* a five-man line is narrower than 64 px on a phone: the skill icons give way (they stay in the list and in the sheet) */
+@media (max-width: 439px) {
+  .pitchboard .pitch-row:has(> :nth-child(5)) .tk-icons {
+    display: none;
+  }
+  .pitchboard .pitch-row:has(> :nth-child(5)) .token {
+    min-height: 80px;
+  }
+}
+
+/* ---------- L10: the one remaining direction chip (opponent pitch) sits on the goal-label line, never over the tokens ---------- */
+.attack-chip,
+.attack-chip[data-dir='down'] {
+  top: 20px;
+  right: 8px;
+  transform: none;
+}
+
+/* ---------- L2: with the detail pane on, the squad list and the pitch stack (the pitch column would be ~210 px) ---------- */
+@media (min-width: 840px) {
+  .app.has-pane .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- L5: the league table keeps # . Team . P . GD . Pts on a phone ---------- */
+@media (max-width: 479px) {
+  table.league .col-opt {
+    display: none;
+  }
+  table.league:has(.col-opt) {
+    min-width: 0;
+  }
+}
+
+/* ---------- L3: section tab strips and the switch inside a page that shares a tab ---------- */
+.sectiontabs .seg-link {
+  min-width: 0;
+  padding: 0 var(--s-1);
+}
+.subswitch {
+  flex-wrap: nowrap;
+}
+.subswitch .seg-link {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--text);
+}
+.subswitch .seg-link[aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 2px var(--accent-ink);
+}
+.subswitch .seg-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* ---------- L4: match report. The five views sit under the scoreboard; the bottom bar is one row ---------- */
+.rep-tabs .seg {
+  flex-wrap: nowrap;
+}
+.rep-tabs .seg-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 var(--s-1);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.replaybar[hidden] {
+  display: none;
+}
+.rb-row .rb-speed {
+  flex: none;
+}
+.rb-speed .field {
+  gap: 0;
+}
+.rb-speed .seg {
+  flex-wrap: nowrap;
+  width: auto;
+}
+.rb-speed .seg-btn {
+  flex: none;
+  min-width: 44px;
+  padding: 0 var(--s-2);
+}
+.rb-min {
+  min-width: 40px;
+}
+
+/* ---------- IA1: Jogos (my results: result letter + the fixture row) ---------- */
+.gm-res {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.gm-res > .fixture {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- V2: the selected tab of Identidade used a token that does not exist (dark ink on the green: below AA in the light theme) ---------- */
+.x-tabs [aria-selected='true'] {
+  color: var(--accent-ink);
+}

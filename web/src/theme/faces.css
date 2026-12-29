@@ -1,0 +1,202 @@
+/* Round 8: face editor and face gallery. Tokens of theme/tokens.css only (the gallery's light / dark switch redefines the
+   surface tokens inside .fg, so the review is independent of the OS theme). Targets stay >= 44 px. */
+
+/* ------------------------------ editor ------------------------------ */
+.fe {
+  display: grid;
+  gap: var(--s-4);
+}
+.fe-top {
+  display: flex;
+  gap: var(--s-4);
+  align-items: center;
+}
+.fe-preview {
+  flex: none;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+}
+.fe-preview svg,
+.fe-opt svg {
+  display: block;
+}
+.fe-tabs {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  padding-bottom: var(--s-1);
+  scrollbar-width: thin;
+}
+.fe-tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.fe-tab[aria-selected='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.fe-strip {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  padding: var(--s-1) var(--s-1) var(--s-2);
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.fe-opt {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  gap: var(--s-1);
+  min-width: 76px;
+  min-height: 76px;
+  padding: var(--s-1);
+  border-radius: var(--r-md);
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.fe-opt[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.fe-opt:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.fe-optlabel {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.fe-h {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+.fe-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+.fe-swatch {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.fe-swatch span {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+.fe-swatch[aria-pressed='true'] span {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.fe-foot {
+  display: grid;
+  gap: var(--s-2);
+}
+.fe-note,
+.fe-hidden {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+/* ------------------------------ gallery ------------------------------ */
+.fg {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-2);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  color: var(--text);
+}
+.fg-dark {
+  color-scheme: dark;
+  --surface-1: #111d17;
+  --surface-2: #182a21;
+  --surface-3: #21382d;
+  --border: #2c473a;
+  --text: #eaf3ee;
+  --text-muted: #a9c0b3;
+}
+.fg-light {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --surface-2: #e8f0eb;
+  --surface-3: #d9e6de;
+  --border: #bcd0c3;
+  --text: #0e1c15;
+  --text-muted: #435a4d;
+}
+.fg .card {
+  background: var(--surface-2);
+}
+.fg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--s-3);
+}
+.fg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: flex-end;
+}
+.fg-rowcell {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+.fg-id {
+  font-size: var(--fs-sm);
+}
+.fg-cell {
+  margin: 0;
+  display: grid;
+  gap: var(--s-1);
+  justify-items: center;
+  padding: var(--s-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+}
+.fg-cell figcaption {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+}
+.fg-faces {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-end;
+}
+.fg-faces svg {
+  display: block;
+  border-radius: 50%;
+}

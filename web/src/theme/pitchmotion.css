@@ -1,0 +1,100 @@
+/* Natural 2D movement (round 6b). Everything is moved with transforms by one rAF loop (Pitch2DNatural), so the
+   CSS transitions of the simple view must be OFF here. Tokens only, no new colours except the pitch overlays. */
+.pitch2d.natural .dot,
+.pitch2d.natural .ball,
+.pitch2d.natural .ref,
+.pitch2d.natural .physio {
+  transition: none;
+  will-change: transform;
+}
+.pitch2d.natural .passline {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1.4 1;
+  fill: none;
+}
+.pitch2d.natural .offside {
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.2 1.2;
+}
+.pitch2d.natural .trail {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* name of the players in the current chance: readable on any grass colour */
+.pitch2d.natural .nlabel {
+  fill: #fff;
+  stroke: rgba(0, 0, 0, 0.85);
+  stroke-width: 0.7;
+  paint-order: stroke;
+}
+/* a pulse ring that has finished must not stay on the pitch. Round 6d: it grows with transform + opacity only
+   (the old `r` animation forced an SVG layout on every frame of the celebration). */
+.pitch2d.natural .pulse {
+  animation: natpulse 0.9s ease-out 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes natpulse {
+  from {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pitch2d.natural .pulse {
+    animation: none;
+  }
+}
+.pitch2d.still .passline,
+.pitch2d.still .trail {
+  display: none !important;
+}
+
+/* hidden performance overlay (Mostrar desempenho): FPS, worst frame, frames > 34 ms. Only text, no network. */
+.perf-overlay {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  right: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font: 700 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
+/* while the 2D motion is being prepared in idle slices: same shape as the pitch, so nothing jumps when it appears */
+.pitch-prep {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border-radius: var(--r-md);
+  background: var(--pitch-a);
+  border: 2px solid var(--pitch-line);
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* movement settings under the pitch */
+.motion-settings {
+  display: grid;
+  gap: var(--s-2);
+}
+.motion-settings .switch-wrap,
+.motion-settings .switch {
+  min-height: 44px;
+}

@@ -1,0 +1,24 @@
+{
+  "playerList": [
+    { "transferId": 14274493, "playerId": 0, "name": { "fullName": "Mario Apanta" }, "age": 20, "skill": 3, "price": 56200, "bidLimit": 56200, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [5, 17, 18], "prefPlayPosition": { "id": 4, "fullName": "Forward", "shortName": "F" } },
+    { "transferId": 14273695, "playerId": 0, "name": { "fullName": "Alesander Elkano" }, "age": 25, "skill": 7, "price": 1014900, "bidLimit": 1014900, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [17], "prefPlayPosition": { "id": 3, "fullName": "Midfielder", "shortName": "MF" } },
+    { "transferId": 14274596, "playerId": 0, "name": { "fullName": "Wei Jing Hsu" }, "age": 22, "skill": 4, "price": 208800, "bidLimit": 208800, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [], "prefPlayPosition": { "id": 2, "fullName": "Defender", "shortName": "D" } },
+    { "transferId": 14274497, "playerId": 0, "name": { "fullName": "Borys Szpakowski" }, "age": 26, "skill": 8, "price": 947300, "bidLimit": 947300, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [5, 18], "prefPlayPosition": { "id": 4, "fullName": "Forward", "shortName": "F" } },
+    { "transferId": 14274998, "playerId": 0, "name": { "fullName": "Kohei Nagahashi" }, "age": 26, "skill": 10, "price": 5416500, "bidLimit": 5416500, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [2, 18], "prefPlayPosition": { "id": 4, "fullName": "Forward", "shortName": "F" } },
+    { "transferId": 14274802, "playerId": 0, "name": { "fullName": "Giovanni Padalino" }, "age": 24, "skill": 5, "price": 292400, "bidLimit": 292400, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [21], "prefPlayPosition": { "id": 1, "fullName": "Goalkeeper", "shortName": "GK" } },
+    { "transferId": 14274918, "playerId": 0, "name": { "fullName": "Wei Diskul" }, "age": 22, "skill": 8, "price": 3993900, "bidLimit": 3993900, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [20], "prefPlayPosition": { "id": 1, "fullName": "Goalkeeper", "shortName": "GK" } },
+    { "transferId": 14274624, "playerId": 0, "name": { "fullName": "Ustaritz Elordi" }, "age": 19, "skill": 6, "price": 1476600, "bidLimit": 1476600, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [], "prefPlayPosition": { "id": 2, "fullName": "Defender", "shortName": "D" } },
+    { "transferId": 14274327, "playerId": 0, "name": { "fullName": "Majed Abdul-Aliyy" }, "age": 23, "skill": 11, "price": 456200, "bidLimit": 456200, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [2, 18], "prefPlayPosition": { "id": 2, "fullName": "Defender", "shortName": "D" } },
+    { "transferId": 14273629, "playerId": 0, "name": { "fullName": "Marcell Seeliger" }, "age": 25, "skill": 3, "price": 50000, "bidLimit": 50000, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [], "prefPlayPosition": { "id": 2, "fullName": "Defender", "shortName": "D" } },
+    { "transferId": 14274531, "playerId": 0, "name": { "fullName": "Eilert Nylin" }, "age": 24, "skill": 7, "price": 624600, "bidLimit": 624600, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [16], "prefPlayPosition": { "id": 3, "fullName": "Midfielder", "shortName": "MF" } },
+    { "transferId": 14274431, "playerId": 0, "name": { "fullName": "Guk Keum" }, "age": 21, "skill": 10, "price": 241900, "bidLimit": 241900, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [2, 4], "prefPlayPosition": { "id": 3, "fullName": "Midfielder", "shortName": "MF" } },
+    { "transferId": 14273835, "playerId": 0, "name": { "fullName": "Marcos Saldanha" }, "age": 21, "skill": 6, "price": 1301900, "bidLimit": 1301900, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [], "prefPlayPosition": { "id": 1, "fullName": "Goalkeeper", "shortName": "GK" } },
+    { "transferId": 14274713, "playerId": 0, "name": { "fullName": "Jan Marcin Wronski" }, "age": 25, "skill": 12, "price": 9083000, "bidLimit": 9083000, "numberOfBids": 0, "deadline": "2026-12-29T03:00:00+01:00", "specialSkills": [3], "prefPlayPosition": { "id": 4, "fullName": "Forward", "shortName": "F" } }
+  ],
+  "count": 1725,
+  "pageSize": 30,
+  "pageIndex": 0,
+  "hasMore": false,
+  "open": true,
+  "status": "The transfer window is open until 13/01/2027 20:00:00."
+}

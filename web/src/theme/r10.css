@@ -1,0 +1,124 @@
+/* Round 6e: wallet, paid-spend sheet, press composer, tactics reports, evaluation gauge, shield / kit editor. Tokens only. */
+
+/* ---------- wallet + spend sheet ---------- */
+.x-wallet .switch-wrap {
+  margin-top: var(--s-2);
+}
+.x-spend dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- tactics reports ---------- */
+.x-lf-item {
+  display: grid;
+  gap: var(--s-2);
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--border);
+}
+.x-lf-report {
+  align-items: center;
+  gap: var(--s-2);
+}
+.x-report th[scope='row'] {
+  text-align: left;
+  font-weight: 600;
+}
+.x-report td {
+  font-variant-numeric: tabular-nums;
+}
+.x-summary ul {
+  display: grid;
+  gap: var(--s-1);
+}
+
+/* ---------- evaluation ---------- */
+.x-gauge {
+  color: var(--text);
+  flex: none;
+}
+.x-evaluated dd.row {
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* ---------- shield / kit editor ---------- */
+.x-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+}
+.x-art {
+  display: block;
+  flex: none;
+}
+.x-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: var(--s-3) 0;
+}
+.x-tabs [role='tab'][aria-selected='true'] {
+  background: var(--accent);
+  color: var(--on-accent, #0b1410);
+  border-color: var(--accent);
+}
+.x-options,
+.x-swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.x-opt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 72px;
+  padding: var(--s-1);
+  background: var(--surface-1);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.x-opt[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.x-opt:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.x-opt-label {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.2em;
+}
+.x-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+.x-swatch[aria-pressed='true'] {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.x-total {
+  margin-top: var(--s-3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .x-opt,
+  .x-swatch {
+    transition: box-shadow var(--dur-fast, 0.12s), border-color var(--dur-fast, 0.12s);
+  }
+}

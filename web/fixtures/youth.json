@@ -1,0 +1,39 @@
+{
+  "level": 1,
+  "investmentId": 0,
+  "lastestTalentText": "The club received a talent from the youth team 3 days ago",
+  "talentTypeId": 0,
+  "talentTypes": [
+    { "id": 0, "fullName": "Any", "shortName": "Any" },
+    { "id": 1, "fullName": "Goalkeeper", "shortName": "GK" },
+    { "id": 2, "fullName": "Defender", "shortName": "D" },
+    { "id": 3, "fullName": "Midfielder", "shortName": "MF" },
+    { "id": 4, "fullName": "Forward", "shortName": "F" }
+  ],
+  "investmentLevels": [
+    { "id": 0, "amount": 0, "amountText": "None" },
+    { "id": 1, "amount": 50000, "amountText": "50 000 econ" },
+    { "id": 2, "amount": 100000, "amountText": "100 000 econ" },
+    { "id": 3, "amount": 150000, "amountText": "150 000 econ" },
+    { "id": 4, "amount": 200000, "amountText": "200 000 econ" },
+    { "id": 5, "amount": 250000, "amountText": "250 000 econ" },
+    { "id": 6, "amount": 300000, "amountText": "300 000 econ" }
+  ],
+  "youths": [
+    {
+      "player": {
+        "teamId": 0,
+        "specialSkills": [18],
+        "status": { "dates": [], "type": 10 },
+        "shirtNumber": 0,
+        "skill": 3,
+        "owner": false,
+        "name": { "fullName": "Alpay Kayan", "firstName": "Alpay", "lastName": "Kayan" },
+        "playerId": 61472184,
+        "prefPlayPosition": { "id": 2, "fullName": "Defender", "shortName": "D" },
+        "age": 17
+      },
+      "deadline": "2027-01-10T00:00:00+01:00"
+    }
+  ]
+}

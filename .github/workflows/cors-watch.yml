@@ -1,0 +1,31 @@
+name: Game CORS watch
+# The no-server app depends on the game accepting calls from web pages. This checks it every day and opens an issue if that changes.
+on:
+  schedule: [{ cron: '17 6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preflight against the game
+        id: probe
+        run: |
+          ORIGIN="https://${{ github.repository_owner }}.github.io"
+          OUT=$(curl -s -i -m 30 -X OPTIONS \
+            -H "Origin: $ORIGIN" -H "Access-Control-Request-Method: POST" \
+            -H "Access-Control-Request-Headers: content-type,user-id,password,user-type,team-id,api-protocol,app-version,platform,x-client" \
+            https://api.xperteleven.com/api/login || true)
+          echo "$OUT" | head -20
+          if echo "$OUT" | grep -qi "^HTTP/[0-9.]* 200" \
+             && echo "$OUT" | grep -qiE "^access-control-allow-origin: (\*|$ORIGIN)" \
+             && echo "$OUT" | grep -qi "^access-control-allow-headers:.*x-client"; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Open an issue when it is not ok
+        if: steps.probe.outputs.ok == 'false'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if [ -z "$(gh issue list -R "$GITHUB_REPOSITORY" --label cors-watch --state open --json number --jq '.[0].number')" ]; then
+            gh label create cors-watch -R "$GITHUB_REPOSITORY" --color B60205 --description "The game no longer allows browser calls" 2>/dev/null || true
+            gh issue create -R "$GITHUB_REPOSITORY" --label cors-watch --title "The game no longer answers browser (CORS) calls as before" \
+              --body "The daily check failed: the game's API did not allow a browser preflight from this site. The no-server mode may be broken for everybody. Plan B: server mode (docs/SERVER_MODE.md). Details in the workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi

@@ -1,0 +1,183 @@
+/* Round 7e: round betting (/league/bets). Tokens only, no colour literals. */
+
+.bt-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.bt-facts .chip {
+  margin-inline-start: var(--s-2);
+}
+
+/* one card per match */
+.bt-games {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.bt-game {
+  display: grid;
+  gap: var(--s-2);
+}
+.bt-game.flat {
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.bt-game.flat:last-child {
+  border-bottom: 0;
+}
+.bt-teams {
+  display: grid;
+  gap: var(--s-1);
+}
+.bt-team-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-block-size: 36px;
+}
+.bt-sc {
+  font-family: var(--font-num);
+  font-size: var(--fs-lg);
+  font-variant-numeric: tabular-nums;
+}
+.bt-when {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+/* the three targets 1 / X / 2: >= 48 px wide and high; the selected one has a tick AND a heavy border AND a filled background */
+.bt-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(var(--tap), 1fr));
+  gap: var(--s-2);
+}
+.bt-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-block-size: 64px;
+  min-inline-size: var(--tap);
+  padding: var(--s-2);
+  border: 2px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bt-opt .bt-sym {
+  font-family: var(--font-num);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1;
+}
+.bt-opt .bt-sub,
+.bt-opt .bt-pct {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.bt-opt.on {
+  border-width: 4px;
+  padding: calc(var(--s-2) - 2px);
+  border-color: var(--accent-strong);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.bt-opt.on .bt-sub,
+.bt-opt.on .bt-pct {
+  color: var(--accent-ink);
+}
+.bt-opt .bt-tick {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* read-only cells: not buttons, the real result gets a dashed frame (also text elsewhere) */
+.bt-three.ro .bt-opt {
+  cursor: default;
+  min-block-size: 48px;
+}
+.bt-three.ro .bt-opt.real {
+  border-style: dashed;
+}
+.bt-yours,
+.bt-res {
+  margin: 0;
+}
+
+/* progress line in the sticky bar */
+.bt-bar .savebar-info {
+  display: grid;
+  gap: var(--s-1);
+}
+.bt-prog {
+  block-size: 8px;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.bt-prog i {
+  display: block;
+  block-size: 100%;
+  background: var(--accent);
+  transition: inline-size var(--dur-med);
+}
+
+/* confirmation sheet: every pick on its own line */
+.bt-picklist {
+  list-style: none;
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  display: grid;
+  gap: var(--s-1);
+}
+.bt-picklist li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-block: var(--s-1);
+  border-bottom: 1px solid var(--border);
+}
+.bt-picklist b {
+  white-space: nowrap;
+}
+
+/* winners table: my team is bold, framed and carries the words "A tua equipa" (never colour only) */
+.bt-winners {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.bt-winners th,
+.bt-winners td {
+  padding: var(--s-2);
+  text-align: start;
+  border-bottom: 1px solid var(--border);
+}
+.bt-winners .num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.bt-winners tr.mine td {
+  font-weight: 800;
+  background: var(--surface-3);
+}
+.bt-winners tr.mine td:first-child {
+  border-inline-start: 4px solid var(--accent);
+}
+.bt-winners .chip {
+  margin-inline-start: var(--s-2);
+}

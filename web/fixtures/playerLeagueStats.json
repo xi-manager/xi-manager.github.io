@@ -1,0 +1,11 @@
+{
+  "seasons": [
+    { "playerId": 0, "season": 167, "divisionName": "Test League", "goals": 10, "assists": 4, "yellows": 0, "reds": 0, "ownGoals": 0, "gamesPlayed": 18, "cleanSheets": 0, "points": 14 },
+    { "playerId": 0, "season": 166, "divisionName": "Test League", "goals": 3, "assists": 1, "yellows": 3, "reds": 0, "ownGoals": 0, "gamesPlayed": 17, "cleanSheets": 0, "points": 4 },
+    { "playerId": 0, "season": 165, "divisionName": "Test League", "goals": 3, "assists": 1, "yellows": 3, "reds": 0, "ownGoals": 0, "gamesPlayed": 17, "cleanSheets": 0, "points": 4 },
+    { "playerId": 0, "season": 164, "divisionName": "Test League", "goals": 7, "assists": 4, "yellows": 1, "reds": 0, "ownGoals": 0, "gamesPlayed": 18, "cleanSheets": 0, "points": 11 },
+    { "playerId": 0, "season": 163, "divisionName": "Test League", "goals": 3, "assists": 2, "yellows": 2, "reds": 0, "ownGoals": 0, "gamesPlayed": 17, "cleanSheets": 0, "points": 5 },
+    { "playerId": 0, "season": 162, "divisionName": "Test League", "goals": 5, "assists": 3, "yellows": 1, "reds": 0, "ownGoals": 0, "gamesPlayed": 18, "cleanSheets": 0, "points": 8 }
+  ],
+  "merits": []
+}

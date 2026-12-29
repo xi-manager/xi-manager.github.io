@@ -1,0 +1,83 @@
+/* Round 6d: training camp, team editor, admin inbox. Tokens only. */
+
+/* ---------- Plantel > Treino ---------- */
+.trainlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.trainsel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+.trainsel input {
+  width: 28px;
+  height: 28px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.trainsel input:disabled {
+  cursor: not-allowed;
+}
+.trainbar {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-2));
+  z-index: 15;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
+@media (min-width: 840px) {
+  .trainbar {
+    bottom: var(--s-3);
+  }
+}
+.trainpick {
+  margin: var(--s-2) 0 0;
+  padding-left: var(--s-5);
+  display: grid;
+  gap: var(--s-1);
+}
+
+/* ---------- Conta > A minha equipa ---------- */
+.teamform {
+  display: grid;
+  gap: var(--s-3);
+}
+.teamform .field input[type='text'] {
+  width: 100%;
+  min-height: var(--tap);
+}
+
+/* ---------- admin inbox ---------- */
+.adminlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.adminrow {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.adminrow .btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}

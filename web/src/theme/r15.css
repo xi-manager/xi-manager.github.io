@@ -1,0 +1,108 @@
+/* Round 7f: full-screen match (phone, PC, iPad). Tokens only. The overlay covers the shell (top bar, tab bar, side rail) on every device;
+   the Fullscreen API (when the browser has it) additionally hides the browser's own bars. */
+.scorecard {
+  position: relative;
+}
+.fs-btn {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  z-index: 2;
+}
+html.immersive-on {
+  overflow: hidden;
+}
+.replay.immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  margin: 0;
+  gap: var(--s-2);
+  background: var(--bg);
+  padding: calc(env(safe-area-inset-top, 0px) + var(--s-2)) calc(env(safe-area-inset-right, 0px) + var(--s-3)) 0 calc(env(safe-area-inset-left, 0px) + var(--s-3));
+}
+/* only the match: no way back to the list while it is full screen (the button and Esc leave it) */
+.replay.immersive > a.btn {
+  display: none;
+}
+.replay.immersive .replaybar {
+  position: sticky;
+  bottom: 0;
+  margin: auto calc(-1 * (env(safe-area-inset-right, 0px) + var(--s-3))) 0 calc(-1 * (env(safe-area-inset-left, 0px) + var(--s-3)));
+  padding-bottom: calc(var(--s-2) + var(--safe-bottom));
+  border-radius: 0;
+}
+/* the pitch is as big as the screen allows without scrolling: limited by the height left over, keeping its own proportions */
+.replay.immersive .pitchwrap {
+  width: min(100%, calc((100dvh - 250px) * var(--pitch-ar, 1.4)));
+  margin-inline: auto;
+}
+.replay.immersive .scorecard {
+  padding: var(--s-2) var(--s-6) var(--s-2) var(--s-3);
+}
+/* phone on its side or any short window: compact header, one-line bar, pitch gets the height */
+@media (max-height: 520px) {
+  .replay.immersive .scoremeta,
+  .replay.immersive .scorecard .row {
+    display: none;
+  }
+  .replay.immersive .scorecard .scoreboard .big {
+    font-size: 1.4rem;
+  }
+  .replay.immersive .pitchwrap {
+    width: min(100%, calc((100dvh - 150px) * var(--pitch-ar, 1.4)));
+  }
+  .replay.immersive .replaybar {
+    position: sticky;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .replay.immersive {
+    animation: imm-in 0.18s ease-out;
+  }
+  @keyframes imm-in {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- menus: nothing runs off the side ---------- */
+/* segmented controls and section tab strips wrap onto a second row instead of scrolling or squeezing the text */
+.seg {
+  flex-wrap: wrap;
+}
+.seg-btn {
+  flex: 1 1 auto;
+}
+.sectiontabs {
+  overflow: visible;
+}
+.sectiontabs .seg-link {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+/* next-match card: the opponent is the button */
+.versus .team.teamlink {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-md);
+  padding: var(--s-2);
+  min-height: var(--tap);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.versus .team.teamlink .tname {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.versus .team.teamlink:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

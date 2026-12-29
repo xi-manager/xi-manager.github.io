@@ -1,0 +1,35 @@
+{
+  "team": { "id": 1000006, "name": "Sentinel Sounders", "leagueId": 300001, "ai": true },
+  "games": [
+    {
+      "formation": 343, "home": false, "result": 3, "gameId": 24344204, "played": true, "date": "2026-12-24T20:00:00+01:00",
+      "homeTeam": { "id": 1000011, "name": "Mill Town" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" },
+      "homeTeamScore": { "FulltimeScore": 0, "HalftimeScore": 0, "FulltimeChance": 1, "HalftimeChance": 1, "FulltimePossession": 54, "HalftimePossession": 56 },
+      "awayTeamScore": { "FulltimeScore": 0, "HalftimeScore": 0, "FulltimeChance": 2, "HalftimeChance": 0, "FulltimePossession": 46, "HalftimePossession": 44 }
+    },
+    {
+      "formation": 343, "home": true, "result": 2, "gameId": 20000002, "played": true, "date": "2026-12-23T20:00:00+01:00",
+      "homeTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "awayTeam": { "id": 1000001, "name": "Rovers United" },
+      "homeTeamScore": { "FulltimeScore": 0, "HalftimeScore": 0, "FulltimeChance": 1, "HalftimeChance": 0, "FulltimePossession": 44, "HalftimePossession": 47 },
+      "awayTeamScore": { "FulltimeScore": 4, "HalftimeScore": 1, "FulltimeChance": 6, "HalftimeChance": 3, "FulltimePossession": 56, "HalftimePossession": 53 }
+    },
+    {
+      "formation": 343, "home": true, "result": 2, "gameId": 24344227, "played": true, "date": "2026-12-22T20:00:00+01:00",
+      "homeTeam": { "id": 1000006, "name": "Sentinel Sounders" }, "awayTeam": { "id": 1000016, "name": "Old Quarter Gold" },
+      "homeTeamScore": { "FulltimeScore": 0, "HalftimeScore": 0, "FulltimeChance": 1, "HalftimeChance": 0, "FulltimePossession": 31, "HalftimePossession": 38 },
+      "awayTeamScore": { "FulltimeScore": 4, "HalftimeScore": 2, "FulltimeChance": 8, "HalftimeChance": 5, "FulltimePossession": 69, "HalftimePossession": 62 }
+    },
+    {
+      "formation": 343, "home": false, "result": 3, "gameId": 24344177, "played": true, "date": "2026-12-21T20:00:00+01:00",
+      "homeTeam": { "id": 1000014, "name": "Harbor Town" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" },
+      "homeTeamScore": { "FulltimeScore": 1, "HalftimeScore": 0, "FulltimeChance": 5, "HalftimeChance": 2, "FulltimePossession": 63, "HalftimePossession": 67 },
+      "awayTeamScore": { "FulltimeScore": 1, "HalftimeScore": 1, "FulltimeChance": 1, "HalftimeChance": 1, "FulltimePossession": 37, "HalftimePossession": 33 }
+    },
+    {
+      "formation": 343, "home": false, "result": 2, "gameId": 24344250, "played": true, "date": "2026-12-20T20:00:00+01:00",
+      "homeTeam": { "id": 1000012, "name": "Old Quarter" }, "awayTeam": { "id": 1000006, "name": "Sentinel Sounders" },
+      "homeTeamScore": { "FulltimeScore": 3, "HalftimeScore": 2, "FulltimeChance": 5, "HalftimeChance": 4, "FulltimePossession": 69, "HalftimePossession": 71 },
+      "awayTeamScore": { "FulltimeScore": 0, "HalftimeScore": 0, "FulltimeChance": 1, "HalftimeChance": 0, "FulltimePossession": 31, "HalftimePossession": 29 }
+    }
+  ]
+}

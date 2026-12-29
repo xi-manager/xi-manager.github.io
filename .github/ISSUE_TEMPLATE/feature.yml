@@ -1,0 +1,14 @@
+name: Feature request
+description: An idea for the app
+labels: [enhancement, needs-triage]
+body:
+  - type: textarea
+    id: job
+    attributes: { label: What do you want to do in the game?, description: Describe the situation, not the solution. }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea (optional) }
+  - type: dropdown
+    id: money
+    attributes: { label: Does it involve X-Coins or real money?, options: ["No", "Yes (it must always show the price and ask for confirmation)"] }

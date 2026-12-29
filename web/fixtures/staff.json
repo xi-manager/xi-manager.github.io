@@ -1,0 +1,30 @@
+{
+  "hired": {
+    "staff": [
+      { "id": 1, "name": "Nafiz Türk", "type": 1, "title": "Economist", "validDate": "2027-01-10T11:59:35+01:00", "hired": true, "prices": [] },
+      { "id": 2, "name": "Barbaros Tevetoglu", "type": 2, "title": "Analyst", "validDate": "2027-01-10T11:59:22+01:00", "hired": true, "prices": [] },
+      { "id": 3, "name": "Göker Akman", "type": 3, "title": "Team spy", "validDate": "2027-01-10T11:59:35+01:00", "hired": true, "prices": [] }
+    ],
+    "level": 0
+  },
+  "free": {
+    "staff": [
+      { "id": 1, "name": "", "type": 1, "title": "Economist", "validDate": "0001-01-01T00:00:00+01:00", "hired": false, "prices": [] },
+      { "id": 2, "name": "", "type": 2, "title": "Analyst", "validDate": "0001-01-01T00:00:00+01:00", "hired": false, "prices": [] },
+      { "id": 3, "name": "", "type": 3, "title": "Team spy", "validDate": "0001-01-01T00:00:00+01:00", "hired": false, "prices": [] }
+    ],
+    "level": 0
+  },
+  "profile": {
+    "_note": "INVENTED shape: the real staffProfile answer was not captured yet (the lead verified a cost-0 12-day option). Fields period/cost are what domain/staff.ts looks for.",
+    "id": 2,
+    "name": "Barbaros Tevetoglu",
+    "type": 2,
+    "title": "Analyst",
+    "prices": [
+      { "period": 12, "cost": 0 },
+      { "period": 30, "cost": 40 },
+      { "period": 90, "cost": 100 }
+    ]
+  }
+}
